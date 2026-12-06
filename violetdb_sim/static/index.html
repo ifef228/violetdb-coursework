@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VioletDB · Симулятор запросов</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/routes.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>VioletDB <span class="brand-label">Симулятор запросов</span></div>
+    <div class="run-status"><span id="status-label" class="state" role="status">Подключение</span><span id="clock" class="run-clock" title="Модельное время">0,00 мс</span></div>
+  </header>
+
+  <div class="layout">
+    <main>
+      <div class="page-heading">
+        <div>
+          <h1 id="page-title">Демонстрация READ и WRITE</h1>
+          <div id="active-profile" class="profile" aria-label="Текущая конфигурация прогона">Шард 1</div>
+        </div>
+        <div class="segmented mode-switch" role="group" aria-label="Режим симуляции">
+          <button type="button" data-run-mode="pair" aria-pressed="true">Демонстрация</button>
+          <button type="button" data-run-mode="load" aria-pressed="false">Нагрузка</button>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <section class="summary" aria-label="Сводка прогона" data-load-only hidden>
+        <div><span>Входящий поток</span><strong id="incoming">—</strong><small>запросов/с</small></div>
+        <div><span>Успешные ответы</span><strong id="successful">—</strong><small>ответов/с</small></div>
+        <div><span>Таймауты</span><strong id="timeouts">—</strong><small>запросов за прогон</small></div>
+        <div><span>Отказы из-за перегрузки</span><strong id="overload-rejections">—</strong><small>запросов за прогон</small></div>
+        <div id="gateway-metric"><span>Очередь шлюза</span><strong id="gateway-queue">—</strong><small id="gateway-detail">запросов в ожидании</small></div>
+      </section>
+
+      <section class="panel route" id="demo-route" aria-labelledby="route-title">
+        <div class="panel-heading route-heading">
+          <div><h2 id="route-title">Маршрут запроса</h2><span id="route-subtitle" class="muted chart-unit">Хронология выбранного запроса</span></div>
+          <div id="route-pair-picker" class="segmented" role="group" aria-label="Запрос">
+            <button type="button" data-pair-request="read" aria-pressed="true">READ</button>
+            <button type="button" data-pair-request="write" aria-pressed="false">WRITE</button>
+          </div>
+        </div>
+        <details class="metric-notes outcome-notes">
+          <summary><span id="client-deadline">Дедлайн клиента · 2 000 модельных мс</span><span class="metric-note-qualifier">Правила исхода</span></summary>
+          <p>Клиент считает запрос успешным, если ответ поступил до дедлайна включительно. При совпадении времени ответ обрабатывается первым.</p>
+          <p>READ ждёт подтверждения лидерства большинством, применения до readIndex и чтения. WRITE ждёт сохранения WAL на большинстве реплик и применения записи лидером.</p>
+          <p>Без ответа в срок клиент получает таймаут. При таймауте WRITE исход для клиента неизвестен. Запись может уже быть зафиксирована или зафиксироваться позже. Прототип моделирует исправные узлы. Ошибки панели и симулятора отображаются отдельно.</p>
+        </details>
+        <p id="route-empty" class="muted route-empty">Выбран READ. Запустите его, чтобы увидеть маршрут.</p>
+        <div id="route-details" hidden>
+          <div id="route-map" class="route-map" role="img" aria-label="Схема маршрута запроса">
+            <canvas id="route-connections" aria-hidden="true"></canvas>
+            <div class="route-actor route-client" data-actor="client"><strong>Клиент</strong><span>Заявка</span></div>
+            <div class="route-actor route-gateway" data-actor="gateway"><strong>Шлюз</strong><span>Маршрутизация</span></div>
+            <div class="route-actor route-leader" data-role="leader"><strong>Лидер</strong><span></span></div>
+            <div class="route-actor route-follower-one" data-role="follower-one"><strong>Ведомая</strong><span></span></div>
+            <div class="route-actor route-follower-two" data-role="follower-two"><strong>Ведомая</strong><span></span></div>
+          </div>
+          <div class="route-overview">
+            <div><span>Этап</span><strong id="route-stage"></strong><small id="route-movement"></small></div>
+            <div><span>С поступления, модельные мс</span><strong id="route-elapsed"></strong><small id="route-wait"></small></div>
+            <div><span>Исход клиента</span><strong id="route-outcome"></strong><small id="route-durability"></small></div>
+          </div>
+          <div class="route-toolbar">
+            <div class="route-buttons" role="group" aria-label="Воспроизведение заявки">
+              <button type="button" id="route-prev" aria-label="Предыдущее событие" title="Предыдущее событие">←</button>
+              <button type="button" id="route-next" aria-label="Следующее событие" title="Следующее событие">→</button>
+              <button type="button" id="route-replay" aria-pressed="false">Проиграть</button>
+              <button type="button" id="route-follow" aria-pressed="true">Следить</button>
+            </div>
+            <span id="route-counter" class="muted"></span>
+          </div>
+          <ol class="route-events" id="route-events" aria-label="Хронология заявки"></ol>
+          <p class="muted route-replay-note">Одновременные события можно просмотреть по одному с помощью стрелок или кнопки «Проиграть».</p>
+        </div>
+      </section>
+
+      <section class="panel latency-route" aria-labelledby="latency-route-title" data-load-only hidden>
+        <div class="panel-heading latency-heading">
+          <div>
+            <h2 id="latency-route-title">Задержки на узлах</h2>
+            <span id="latency-window" class="muted chart-unit">Длительность локальных этапов с ожиданием · окно до 10 модельных секунд</span>
+          </div>
+          <div class="latency-controls">
+            <label>Шард<select id="latency-shard"><option value="1">Шард 1</option><option value="2">Шард 2</option><option value="3">Шард 3</option></select></label>
+            <div class="segmented" role="group" aria-label="Тип запроса">
+              <button type="button" data-latency-type="read" aria-pressed="false">READ</button>
+              <button type="button" data-latency-type="write" aria-pressed="true">WRITE</button>
+            </div>
+          </div>
+        </div>
+        <div class="latency-legend" aria-label="Шкала p95 задержки. Зелёный до 1 мс, жёлтый около 10 мс, красный от 100 мс.">
+          <span class="latency-scale-caption">Цвет · p95</span>
+          <div class="latency-scale">
+            <span>≤ 1 мс</span><span>10 мс</span><span>≥ 100 мс</span>
+          </div>
+          <span class="latency-no-samples">Нет замеров</span>
+        </div>
+        <div id="latency-map" class="route-map latency-map" role="group" aria-label="Маршрут от клиента и задержки локальных операций">
+          <canvas id="latency-connections" aria-hidden="true"></canvas>
+          <div class="route-actor route-client latency-client" data-latency-actor="client"><strong>Клиент</strong><span>Отправка запроса</span></div>
+          <div class="route-actor route-gateway" data-latency-actor="gateway">
+            <strong>Шлюз</strong><span data-latency-role>Маршрутизация</span>
+            <dl class="latency-percentiles">
+              <div><dt>p99.9</dt><dd data-latency-percentile="p999_ms">—</dd></div>
+              <div><dt>p99</dt><dd data-latency-percentile="p99_ms">—</dd></div>
+              <div><dt>p95</dt><dd data-latency-percentile="p95_ms">—</dd></div>
+            </dl>
+          </div>
+          <div class="route-actor route-leader" data-latency-actor="leader">
+            <strong>Лидер</strong><span data-latency-role>Диск · WAL</span><span id="latency-leader-node"></span>
+            <dl class="latency-percentiles">
+              <div><dt>p99.9</dt><dd data-latency-percentile="p999_ms">—</dd></div>
+              <div><dt>p99</dt><dd data-latency-percentile="p99_ms">—</dd></div>
+              <div><dt>p95</dt><dd data-latency-percentile="p95_ms">—</dd></div>
+            </dl>
+          </div>
+          <div class="route-actor route-follower-one" data-latency-actor="first">
+            <strong>Ведомая</strong><span data-latency-role>Реплика</span>
+            <dl class="latency-percentiles">
+              <div><dt>p99.9</dt><dd data-latency-percentile="p999_ms">—</dd></div>
+              <div><dt>p99</dt><dd data-latency-percentile="p99_ms">—</dd></div>
+              <div><dt>p95</dt><dd data-latency-percentile="p95_ms">—</dd></div>
+            </dl>
+          </div>
+          <div class="route-actor route-follower-two" data-latency-actor="second">
+            <strong>Ведомая</strong><span data-latency-role>Реплика</span>
+            <dl class="latency-percentiles">
+              <div><dt>p99.9</dt><dd data-latency-percentile="p999_ms">—</dd></div>
+              <div><dt>p99</dt><dd data-latency-percentile="p99_ms">—</dd></div>
+              <div><dt>p95</dt><dd data-latency-percentile="p95_ms">—</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div id="latency-client-row" class="latency-client-row" role="group" aria-labelledby="latency-client-label">
+          <div>
+            <strong id="latency-client-label">Сквозная задержка успешных запросов</strong>
+            <span id="latency-client-window" class="muted chart-unit">Сводка за окно до 10 модельных секунд</span>
+          </div>
+          <dl class="latency-percentiles">
+            <div><dt>p99.9</dt><dd data-latency-percentile="p999_ms">—</dd></div>
+            <div><dt>p99</dt><dd data-latency-percentile="p99_ms">—</dd></div>
+            <div><dt>p95</dt><dd data-latency-percentile="p95_ms">—</dd></div>
+          </dl>
+        </div>
+        <section class="latency-history" aria-labelledby="latency-history-title">
+          <div class="latency-history-heading">
+            <div>
+              <h3 id="latency-history-title">Сквозная задержка по секундам</h3>
+              <span class="muted chart-unit">Успешные запросы за полные модельные секунды наблюдения</span>
+            </div>
+            <div class="latency-history-legend" aria-label="Ряды графика">
+              <span data-history-percentile="p95_ms">p95</span>
+              <span data-history-percentile="p99_ms">p99</span>
+              <span data-history-percentile="p999_ms">p99.9</span>
+            </div>
+          </div>
+          <div id="latency-history-wrap" class="latency-history-wrap">
+            <canvas id="latency-history-chart" tabindex="0" role="img" aria-label="Перцентили сквозной задержки"></canvas>
+            <p id="latency-history-empty" class="chart-empty">Запустите нагрузку, чтобы увидеть задержки по секундам.</p>
+            <div id="latency-history-tooltip" class="latency-history-tooltip" role="status" hidden>
+              <strong id="latency-history-interval"></strong>
+              <small id="latency-history-count"></small>
+              <dl class="latency-percentiles">
+                <div><dt>p95</dt><dd data-history-value="p95_ms">—</dd></div>
+                <div><dt>p99</dt><dd data-history-value="p99_ms">—</dd></div>
+                <div><dt>p99.9</dt><dd data-history-value="p999_ms">—</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+        <p id="latency-flow" class="muted latency-footnote">Лидер отправляет запись ведомым после сохранения WAL. Полное время ведомой отсчитывается от получения записи.</p>
+        <p id="latency-empty" class="muted latency-footnote">Запустите нагрузку, чтобы накопить замеры.</p>
+        <p id="latency-leader-note" class="muted latency-footnote" hidden></p>
+        <details class="metric-notes latency-notes">
+          <summary>Как измеряются задержки</summary>
+          <p>p95, p99 и p99.9 — перцентили задержки в модельных миллисекундах. Цвет узла соответствует p95. Сквозная задержка измеряется от поступления запроса до успешного ответа.</p>
+          <p>На шлюзе время отсчитывается от поступления до передачи лидеру. На диске лидера учитываются очередь и выполнение операции. Локальные операции могут перекрываться.</p>
+          <p id="latency-leader-definition">При WRITE диск лидера записывает WAL.</p>
+          <p id="latency-follower-definition">Ведомая при WRITE измеряется от получения записи до устойчивого сохранения WAL. Пауза до получения предыдущей записи журнала входит в ожидание.</p>
+        </details>
+      </section>
+
+      <section class="panel traffic" aria-labelledby="traffic-title" data-load-only hidden>
+        <div class="panel-heading">
+          <div><h2 id="traffic-title">Запросы по шардам</h2><span class="muted chart-unit">Фактическое число за каждую полную модельную секунду</span></div>
+          <div class="segmented" role="group" aria-label="Ряд данных">
+            <button type="button" data-metric="arrived" aria-pressed="true">Вход</button>
+            <button type="button" data-metric="successful" aria-pressed="false">Ответы</button>
+          </div>
+        </div>
+        <div class="chart-toolbar">
+          <div class="segmented" role="group" aria-label="Выбор шардов">
+            <button type="button" data-traffic-shard="all" aria-pressed="true">Все шарды</button>
+            <button type="button" data-traffic-shard="0" aria-pressed="false">Шард 1</button>
+            <button type="button" data-traffic-shard="1" aria-pressed="false">Шард 2</button>
+            <button type="button" data-traffic-shard="2" aria-pressed="false">Шард 3</button>
+          </div>
+          <div class="chart-legend" aria-label="Легенда">
+            <span class="shard-1" data-legend-shard="0"><i></i>Шард 1</span>
+            <span class="shard-2" data-legend-shard="1"><i></i>Шард 2</span>
+            <span class="shard-3" data-legend-shard="2"><i></i>Шард 3</span>
+          </div>
+        </div>
+        <p class="muted chart-note" id="traffic-scale">Общий масштаб от нуля</p>
+        <div id="chart-wrap" class="chart-wrap">
+          <canvas id="traffic-chart" role="img" aria-label="График запросов по шардам"></canvas>
+          <p id="chart-empty" class="chart-empty">Запустите прогон, чтобы увидеть поток по шардам.</p>
+        </div>
+        <p class="muted chart-note" id="traffic-unit">Вход, ответы и p95 в таблице относятся к окну до 10 модельных секунд. Таймауты и отказы из-за перегрузки подсчитаны за прогон.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Шард</th><th scope="col">Лидер</th><th scope="col">Вход, запр./с</th><th scope="col">Успех, отв./с</th><th scope="col">p95 READ, мс</th><th scope="col">p95 WRITE, мс</th><th scope="col">Таймауты, запр.</th><th scope="col" title="Отказы из-за перегрузки диска">Отказы, запр.</th></tr></thead>
+            <tbody id="shards"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel resources" aria-labelledby="resources-title" data-load-only hidden>
+        <div class="panel-heading"><div><h2 id="resources-title">Ресурсы узлов</h2><span class="muted chart-unit">Доля занятого модельного времени, %</span></div><span id="event-count" class="muted"></span></div>
+        <details class="metric-notes">
+          <summary><span id="resource-window">Модельное окно наблюдения</span><span class="metric-note-qualifier">Расчёт загрузки</span></summary>
+          <p>Загрузка, % = 100 × занятое канало-время / (число каналов × длина модельного окна). Для двух одинаковых каналов один занятый канал на протяжении всего окна даёт 50%.</p>
+          <p>В расчёт входит время обслуживания внутри окна наблюдения. Сетевой канал занят во время передачи байтов. Размер очереди показывает число ожидающих операций в текущий момент.</p>
+          <p>При загрузке 100% все каналы были заняты всё окно. Исход отдельного запроса определяется временем ответа и дедлайном.</p>
+        </details>
+        <div id="nodes" class="node-list"><p class="muted empty">Загрузка CPU, диска и сети появится после старта.</p></div>
+      </section>
+
+      <section class="panel disk" aria-labelledby="disk-title" data-load-only hidden>
+        <div class="panel-heading">
+          <div><h2 id="disk-title">Диск и реплики</h2><span class="muted chart-unit">Реплики выбранного узла делят один диск и одну очередь</span></div>
+          <div class="segmented" role="group" aria-label="Узел">
+            <button type="button" data-node="1" aria-pressed="true">Узел 1</button>
+            <button type="button" data-node="2" aria-pressed="false">Узел 2</button>
+            <button type="button" data-node="3" aria-pressed="false">Узел 3</button>
+          </div>
+        </div>
+        <div id="disk-status" class="disk-status" hidden></div>
+        <p class="muted disk-note">Flush планируется при достижении порога MemTable. После Flush при четырёх и более файлах L0 планируется Compaction. Средние задержки рассчитаны по завершённым операциям.</p>
+        <div class="table-scroll">
+          <table class="disk-table">
+            <thead>
+              <tr>
+                <th scope="col">Реплика</th><th scope="col">Операция</th>
+                <th scope="col">В очереди <small>оп.</small></th>
+                <th scope="col">В работе <small>оп.</small></th>
+                <th scope="col">Завершено <small>оп.</small></th>
+                <th scope="col">Ср. ожидание <small>мс</small></th>
+                <th scope="col">Ср. обслуживание <small>мс</small></th>
+              </tr>
+            </thead>
+            <tbody id="replicas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <aside class="panel controls" aria-labelledby="controls-title">
+      <div class="controls-heading">
+        <h2 id="controls-title">Параметры прогона</h2>
+        <span id="preferences-status" class="preferences-status" role="status"></span>
+      </div>
+      <form id="config">
+        <section class="control-section first" aria-labelledby="arrival-heading" data-load-only hidden>
+          <h3 id="arrival-heading">Входящий поток</h3>
+          <div class="fields two">
+            <label>Запросов/с<input name="rate" type="number" min="0" step="any" value="10000" required></label>
+            <label>Чтения, %<input name="read_fraction" type="number" min="0" max="100" step="any" value="70" required></label>
+          </div>
+          <div class="subheading">Веса шардов <small>относительные</small></div>
+          <div class="fields three">
+            <label class="shard-1"><span><i></i>Шард 1</span><input name="weight_1" type="number" min="0" step="any" value="80" required></label>
+            <label class="shard-2"><span><i></i>Шард 2</span><input name="weight_2" type="number" min="0" step="any" value="10" required></label>
+            <label class="shard-3"><span><i></i>Шард 3</span><input name="weight_3" type="number" min="0" step="any" value="10" required></label>
+          </div>
+          <div class="presets">
+            <button type="button" data-weights="1,1,1">Равномерно</button>
+            <button type="button" data-weights="80,10,10">80 / 10 / 10</button>
+          </div>
+        </section>
+        <section class="control-section" aria-labelledby="resource-heading">
+          <h3 id="resource-heading">Сеть и диск</h3>
+          <div class="fields two">
+            <label>Задержка сети, мс<input name="net_latency_ms" type="number" min="0" step="any" value="1" required></label>
+            <label>Полоса сети, МиБ/с<input name="net_bandwidth_mib_s" type="number" min="0.000001" step="any" value="100" required></label>
+            <label>Среднее время записи WAL, мс<input name="fsync_mean_ms" type="number" min="0.000001" step="any" value="0.5" required aria-describedby="disk-time-note"></label>
+            <label>Среднее время чтения с диска, мс<input name="disk_read_mean_ms" type="number" min="0.000001" step="any" value="1" required aria-describedby="disk-time-note"></label>
+          </div>
+          <div class="fields"><label>Полоса для Flush и Compaction, МиБ/с<input name="disk_bandwidth_mib_s" type="number" min="0.000001" step="any" value="200" required></label></div>
+          <p class="muted hint" id="disk-time-note">Время считается с начала дисковой операции. Запись WAL завершается, когда реплика может подтвердить её как устойчивую.</p>
+          <div class="fields" data-load-only hidden>
+            <label>Лимит очереди диска, операций<input name="disk_queue_limit" type="number" min="0" step="1" value="128" placeholder="Без лимита" aria-describedby="disk-queue-limit-note"></label>
+            <p class="muted disk-queue-limit-note" id="disk-queue-limit-note">Пустое поле означает отсутствие лимита. При 0 новый запрос принимается только на свободный диск. На каждом узле считаются все ожидающие операции. При достижении лимита новые клиентские записи WAL и чтения при промахе кэша получают отказ. Уже принятые операции, репликация и фоновые задачи продолжаются.</p>
+          </div>
+        </section>
+        <section class="control-section" aria-labelledby="run-heading">
+          <h3 id="run-heading">Прогон</h3>
+          <div class="fields two">
+            <label data-load-only hidden>Каналы шлюза<select name="gateway_channels" data-start-only><option value="2" selected>2 · демонстрация</option><option value="1">1 · РК1</option></select></label>
+            <label data-load-only hidden>Модельных секунд<input name="duration_s" type="number" min="0.001" step="any" value="30" data-start-only required></label>
+            <label data-load-only hidden>Seed<input name="seed" type="number" min="0" max="9007199254740991" step="1" value="42" data-start-only required></label>
+            <label class="run-speed">Скорость модели<select name="speed">
+              <option value="0.001" selected>В 1000 раз медленнее</option>
+              <option value="0.01">В 100 раз медленнее</option>
+              <option value="0.1">В 10 раз медленнее</option>
+              <option value="1">1×</option>
+              <option value="10">10×</option>
+              <option value="max">Максимальная</option>
+            </select></label>
+          </div>
+        </section>
+        <div class="actions">
+          <button class="primary" id="start" type="submit">Запустить READ</button>
+          <button class="primary" id="pause" type="button" hidden>Пауза</button>
+          <button class="primary" id="resume" type="submit" hidden>Продолжить</button>
+          <button class="secondary" id="stop" type="button" hidden>Завершить</button>
+        </div>
+        <p class="muted hint" id="edit-hint"></p>
+      </form>
+    </aside>
+  </div>
+</body>
+</html>

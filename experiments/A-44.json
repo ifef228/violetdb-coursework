@@ -1,0 +1,5186 @@
+{
+  "time_s": 30.104384449,
+  "finished": true,
+  "event_count": 3777001,
+  "config": {
+    "rate": 10000,
+    "read_fraction": 0.7,
+    "shard_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "gateway_channels": 2,
+    "net_latency_ms": 1.0,
+    "net_bandwidth_mib_s": 100,
+    "fsync_mean_ms": 0.5,
+    "disk_read_mean_ms": 0.5,
+    "disk_bandwidth_mib_s": 200,
+    "duration_s": 30,
+    "warmup_s": 0,
+    "seed": 44,
+    "trace": false,
+    "memtable_mib": 16.0,
+    "mode": "load",
+    "demo_requests": "both",
+    "disk_queue_limit": 128
+  },
+  "observation": {
+    "start_s": 0.0,
+    "end_s": 30.0,
+    "elapsed_s": 30.0
+  },
+  "client_deadline_ms": 2000.0,
+  "request_routes": [
+    {
+      "id": 1,
+      "shard_id": 1,
+      "leader": 1,
+      "read": false,
+      "created_s": 1.7121e-05,
+      "events": [
+        {
+          "time_s": 1.7121e-05,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 1.7121e-05,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000172064,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000172064,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000346099,
+          "stage": "disk_started",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.001491449,
+          "stage": "disk_done",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.001491449,
+          "stage": "wal_saved",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.001491449,
+          "stage": "replication_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.001491449,
+          "stage": "replication_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.002501215,
+          "stage": "replication_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.002501215,
+          "stage": "disk_started",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002501215,
+          "stage": "replication_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.002501215,
+          "stage": "disk_wait",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002949415,
+          "stage": "disk_done",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002949415,
+          "stage": "wal_saved",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.002949415,
+          "stage": "ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.003372633,
+          "stage": "disk_started",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.003950025,
+          "stage": "ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.003950025,
+          "stage": "commit",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.004297855,
+          "stage": "apply",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.004297855,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.004662711,
+          "stage": "disk_done",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.004662711,
+          "stage": "wal_saved",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.004662711,
+          "stage": "ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.005060621,
+          "stage": "apply",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.005139867,
+          "stage": "apply",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.005663321,
+          "stage": "ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "already_committed"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "shard_id": 2,
+      "leader": 2,
+      "read": false,
+      "created_s": 0.000234593,
+      "events": [
+        {
+          "time_s": 0.000234593,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000234593,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000302276,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.000302276,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.000479644,
+          "stage": "disk_started",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.000796803,
+          "stage": "disk_done",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.000796803,
+          "stage": "wal_saved",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.000796803,
+          "stage": "replication_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000796803,
+          "stage": "replication_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001806569,
+          "stage": "replication_deliver",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.001806569,
+          "stage": "disk_wait",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.001806569,
+          "stage": "replication_deliver",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001806569,
+          "stage": "disk_wait",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002039984,
+          "stage": "disk_started",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002366604,
+          "stage": "disk_done",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002366604,
+          "stage": "wal_saved",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.002366604,
+          "stage": "ack_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.002469801,
+          "stage": "disk_started",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.00313702,
+          "stage": "disk_done",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.00313702,
+          "stage": "wal_saved",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.00313702,
+          "stage": "ack_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.003367214,
+          "stage": "ack",
+          "from_id": "N3",
+          "to_id": "N2",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.003367214,
+          "stage": "commit",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.003540603,
+          "stage": "apply",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.003540603,
+          "stage": "success",
+          "from_id": "N2",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.00413763,
+          "stage": "ack",
+          "from_id": "N1",
+          "to_id": "N2",
+          "detail": "already_committed"
+        },
+        {
+          "time_s": 0.004548253,
+          "stage": "apply",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.00462081,
+          "stage": "apply",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "shard_id": 3,
+      "leader": 3,
+      "read": true,
+      "created_s": 0.000376376,
+      "events": [
+        {
+          "time_s": 0.000376376,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000376376,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000554565,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.000554565,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.000750127,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000750127,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.001750737,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.001750737,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001750737,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.001750737,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.002751347,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.002751347,
+          "stage": "read_barrier",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.002751347,
+          "stage": "read_memory",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.002751347,
+          "stage": "success",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.002751347,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "shard_id": 2,
+      "leader": 2,
+      "read": true,
+      "created_s": 0.000583938,
+      "events": [
+        {
+          "time_s": 0.000583938,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000583938,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000702839,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.000702839,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.000856661,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000856661,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001857271,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.001857271,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.001857271,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001857271,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.002857881,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N2",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.002857881,
+          "stage": "read_barrier",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.002857881,
+          "stage": "read_memory",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.002857881,
+          "stage": "success",
+          "from_id": "N2",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.002857881,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N2",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "shard_id": 1,
+      "leader": 1,
+      "read": true,
+      "created_s": 0.000696935,
+      "events": [
+        {
+          "time_s": 0.000696935,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000696935,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000702839,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.000788208,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000788208,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.000909434,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.000909434,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001910044,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.001910044,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.001910044,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001910044,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.002910654,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.002910654,
+          "stage": "read_barrier",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.002910654,
+          "stage": "read_memory",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.002910654,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.002910654,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "shard_id": 3,
+      "leader": 3,
+      "read": false,
+      "created_s": 0.001270072,
+      "events": [
+        {
+          "time_s": 0.001270072,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.001270072,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.00132756,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 0.001442831,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001442831,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.001664422,
+          "stage": "disk_started",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002039984,
+          "stage": "disk_done",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.002039984,
+          "stage": "wal_saved",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.002039984,
+          "stage": "replication_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.002039984,
+          "stage": "replication_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.00304975,
+          "stage": "replication_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 0.00304975,
+          "stage": "disk_wait",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.00304975,
+          "stage": "replication_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 0.00304975,
+          "stage": "disk_wait",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.004669986,
+          "stage": "disk_started",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.004852483,
+          "stage": "disk_done",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.004852483,
+          "stage": "wal_saved",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.004852483,
+          "stage": "ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.005301199,
+          "stage": "disk_started",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.005853093,
+          "stage": "ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 0.005853093,
+          "stage": "commit",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.00602125,
+          "stage": "disk_done",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 0.00602125,
+          "stage": "wal_saved",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.00602125,
+          "stage": "ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 0.006157574,
+          "stage": "apply",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "leader"
+        },
+        {
+          "time_s": 0.006157574,
+          "stage": "success",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 0.00702186,
+          "stage": "ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "already_committed"
+        },
+        {
+          "time_s": 0.007026392,
+          "stage": "apply",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 0.007054013,
+          "stage": "apply",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        }
+      ]
+    },
+    {
+      "id": 277814,
+      "shard_id": 3,
+      "leader": 3,
+      "read": true,
+      "created_s": 27.762029501,
+      "events": [
+        {
+          "time_s": 27.762029501,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.762029501,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.762138733,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.762138733,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.762248456,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.762248456,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.763249066,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.763249066,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.763249066,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.763249066,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.764249676,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 27.764249676,
+          "stage": "read_barrier",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.764249676,
+          "stage": "overloaded",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 27.764249676,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 277851,
+      "shard_id": 1,
+      "leader": 1,
+      "read": true,
+      "created_s": 27.765484447,
+      "events": [
+        {
+          "time_s": 27.765484447,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.765484447,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.765538147,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.765676814,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.765773615,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.766070831,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.766070831,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.767071441,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.767071441,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.767071441,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.767071441,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.768072051,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 27.768072051,
+          "stage": "read_barrier",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.768072051,
+          "stage": "read_memory",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.768072051,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 27.768072051,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 277859,
+      "shard_id": 2,
+      "leader": 2,
+      "read": true,
+      "created_s": 27.76642948,
+      "events": [
+        {
+          "time_s": 27.76642948,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.76642948,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.76644247,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.76658549,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.766617359,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.766769659,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.766769659,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.767770269,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.767770269,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.767770269,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.767770269,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.768770879,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N2",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 27.768770879,
+          "stage": "read_barrier",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.768770879,
+          "stage": "overloaded",
+          "from_id": "N2",
+          "to_id": "client"
+        },
+        {
+          "time_s": 27.768770879,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N2",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 278053,
+      "shard_id": 2,
+      "leader": 2,
+      "read": false,
+      "created_s": 27.786057535,
+      "events": [
+        {
+          "time_s": 27.786057535,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.786057535,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.786208634,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.78624773,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.786382641,
+          "stage": "overloaded",
+          "from_id": "N2",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 278108,
+      "shard_id": 3,
+      "leader": 3,
+      "read": false,
+      "created_s": 27.792165061,
+      "events": [
+        {
+          "time_s": 27.792165061,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.792165061,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.792284173,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.792284173,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.792407643,
+          "stage": "disk_wait",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.854688221,
+          "stage": "disk_started",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.855190947,
+          "stage": "disk_done",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.855190947,
+          "stage": "wal_saved",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "leader"
+        },
+        {
+          "time_s": 27.855190947,
+          "stage": "replication_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.855190947,
+          "stage": "replication_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.856200713,
+          "stage": "replication_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.856200713,
+          "stage": "disk_wait",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.856200713,
+          "stage": "replication_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.856200713,
+          "stage": "disk_wait",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.980618977,
+          "stage": "disk_started",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.98108475,
+          "stage": "disk_done",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.98108475,
+          "stage": "wal_saved",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.98108475,
+          "stage": "ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.98208536,
+          "stage": "ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 27.98208536,
+          "stage": "commit",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.982321513,
+          "stage": "apply",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "leader"
+        },
+        {
+          "time_s": 27.982321513,
+          "stage": "success",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 27.98332273,
+          "stage": "apply",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.989476997,
+          "stage": "disk_started",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.989876973,
+          "stage": "disk_done",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.989876973,
+          "stage": "wal_saved",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.989876973,
+          "stage": "ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.990080714,
+          "stage": "apply",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.990877583,
+          "stage": "ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "already_committed"
+        }
+      ]
+    },
+    {
+      "id": 278133,
+      "shard_id": 1,
+      "leader": 1,
+      "read": false,
+      "created_s": 27.795350524,
+      "events": [
+        {
+          "time_s": 27.795350524,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.795350524,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.795367989,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 27.795471655,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.795472697,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.795621721,
+          "stage": "disk_wait",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.854135054,
+          "stage": "disk_started",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.854608626,
+          "stage": "disk_done",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.854608626,
+          "stage": "wal_saved",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "leader"
+        },
+        {
+          "time_s": 27.854608626,
+          "stage": "replication_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.854608626,
+          "stage": "replication_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.855618392,
+          "stage": "replication_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 27.855618392,
+          "stage": "disk_wait",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.855618392,
+          "stage": "replication_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 27.855618392,
+          "stage": "disk_wait",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.988239827,
+          "stage": "disk_started",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.988252687,
+          "stage": "disk_started",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.988572402,
+          "stage": "disk_done",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.988572402,
+          "stage": "wal_saved",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.988572402,
+          "stage": "ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.988690935,
+          "stage": "disk_done",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "fsync"
+        },
+        {
+          "time_s": 27.988690935,
+          "stage": "wal_saved",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.988690935,
+          "stage": "ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.989573012,
+          "stage": "ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 27.989573012,
+          "stage": "commit",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 27.989691545,
+          "stage": "ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "already_committed"
+        },
+        {
+          "time_s": 27.989780235,
+          "stage": "apply",
+          "from_id": "N1",
+          "to_id": "N1",
+          "detail": "leader"
+        },
+        {
+          "time_s": 27.989780235,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 27.990796709,
+          "stage": "apply",
+          "from_id": "N2",
+          "to_id": "N2",
+          "detail": "follower"
+        },
+        {
+          "time_s": 27.990896069,
+          "stage": "apply",
+          "from_id": "N3",
+          "to_id": "N3",
+          "detail": "follower"
+        }
+      ]
+    },
+    {
+      "id": 285310,
+      "shard_id": 3,
+      "leader": 3,
+      "read": true,
+      "created_s": 28.512115503,
+      "events": [
+        {
+          "time_s": 28.512115503,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.512115503,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.512247109,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.512247109,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.512674616,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.512674616,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.513675226,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.513675226,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.513675226,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.513675226,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.514675836,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 28.514675836,
+          "stage": "read_barrier",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.514675836,
+          "stage": "read_memory",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.514675836,
+          "stage": "success",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 28.514675836,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 285350,
+      "shard_id": 1,
+      "leader": 1,
+      "read": true,
+      "created_s": 28.515886294,
+      "events": [
+        {
+          "time_s": 28.515886294,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.515886294,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.516053824,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.516053824,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.516237876,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.516237876,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.517238486,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.517238486,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.517238486,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.517238486,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.518239096,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 28.518239096,
+          "stage": "read_barrier",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.518239096,
+          "stage": "read_memory",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.518239096,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 28.518239096,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 285367,
+      "shard_id": 2,
+      "leader": 2,
+      "read": true,
+      "created_s": 28.517238425,
+      "events": [
+        {
+          "time_s": 28.517238425,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.517238425,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.517327986,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.517327986,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.517595667,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.517595667,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.518596277,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.518596277,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.518596277,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.518596277,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.519596887,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N2",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 28.519596887,
+          "stage": "read_barrier",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.519596887,
+          "stage": "read_memory",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.519596887,
+          "stage": "success",
+          "from_id": "N2",
+          "to_id": "client"
+        },
+        {
+          "time_s": 28.519596887,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N2",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 285558,
+      "shard_id": 2,
+      "leader": 2,
+      "read": false,
+      "created_s": 28.53671418,
+      "events": [
+        {
+          "time_s": 28.53671418,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.53671418,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.537014635,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.537201229,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.537248968,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 28.537482564,
+          "stage": "overloaded",
+          "from_id": "N2",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 285623,
+      "shard_id": 3,
+      "leader": 3,
+      "read": false,
+      "created_s": 28.543338736,
+      "events": [
+        {
+          "time_s": 28.543338736,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.543338736,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.543439827,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.543642239,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.543642239,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 28.543823326,
+          "stage": "overloaded",
+          "from_id": "N3",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 285652,
+      "shard_id": 1,
+      "leader": 1,
+      "read": false,
+      "created_s": 28.545384225,
+      "events": [
+        {
+          "time_s": 28.545384225,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.545384225,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.545594511,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 28.54573339,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.545743586,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 28.545901479,
+          "stage": "overloaded",
+          "from_id": "N1",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 292932,
+      "shard_id": 3,
+      "leader": 3,
+      "read": true,
+      "created_s": 29.262289542,
+      "events": [
+        {
+          "time_s": 29.262289542,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.262289542,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.262435994,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.262435994,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.262716189,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.262716189,
+          "stage": "read_probe",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.263716799,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.263716799,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.263716799,
+          "stage": "read_probe_deliver",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.263716799,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.264717409,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N3",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 29.264717409,
+          "stage": "read_barrier",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.264717409,
+          "stage": "read_memory",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.264717409,
+          "stage": "success",
+          "from_id": "N3",
+          "to_id": "client"
+        },
+        {
+          "time_s": 29.264717409,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N3",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 292971,
+      "shard_id": 1,
+      "leader": 1,
+      "read": true,
+      "created_s": 29.266017928,
+      "events": [
+        {
+          "time_s": 29.266017928,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.266017928,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.26608143,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.26608143,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.266264139,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.266264139,
+          "stage": "read_probe",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.267264749,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.267264749,
+          "stage": "read_ack_send",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.267264749,
+          "stage": "read_probe_deliver",
+          "from_id": "N1",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.267264749,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.268265359,
+          "stage": "read_ack",
+          "from_id": "N2",
+          "to_id": "N1",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 29.268265359,
+          "stage": "read_barrier",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.268265359,
+          "stage": "read_memory",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.268265359,
+          "stage": "success",
+          "from_id": "N1",
+          "to_id": "client"
+        },
+        {
+          "time_s": 29.268265359,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N1",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 292987,
+      "shard_id": 2,
+      "leader": 2,
+      "read": true,
+      "created_s": 29.267309676,
+      "events": [
+        {
+          "time_s": 29.267309676,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.267309676,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.267518603,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.267610124,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.267610124,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.267815198,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.267815198,
+          "stage": "read_probe",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.268815808,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.268815808,
+          "stage": "read_ack_send",
+          "from_id": "N1",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.268815808,
+          "stage": "read_probe_deliver",
+          "from_id": "N2",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.268815808,
+          "stage": "read_ack_send",
+          "from_id": "N3",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.269816418,
+          "stage": "read_ack",
+          "from_id": "N1",
+          "to_id": "N2",
+          "detail": "accepted"
+        },
+        {
+          "time_s": 29.269816418,
+          "stage": "read_barrier",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.269816418,
+          "stage": "read_memory",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.269816418,
+          "stage": "success",
+          "from_id": "N2",
+          "to_id": "client"
+        },
+        {
+          "time_s": 29.269816418,
+          "stage": "read_ack",
+          "from_id": "N3",
+          "to_id": "N2",
+          "detail": "late"
+        }
+      ]
+    },
+    {
+      "id": 293179,
+      "shard_id": 2,
+      "leader": 2,
+      "read": false,
+      "created_s": 29.286761916,
+      "events": [
+        {
+          "time_s": 29.286761916,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.286761916,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.286849217,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.287018503,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.287018503,
+          "stage": "leader_cpu",
+          "from_id": "N2",
+          "to_id": "N2"
+        },
+        {
+          "time_s": 29.287238207,
+          "stage": "overloaded",
+          "from_id": "N2",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 293259,
+      "shard_id": 1,
+      "leader": 1,
+      "read": false,
+      "created_s": 29.296022509,
+      "events": [
+        {
+          "time_s": 29.296022509,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.296022509,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.296279587,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.296279587,
+          "stage": "leader_cpu",
+          "from_id": "N1",
+          "to_id": "N1"
+        },
+        {
+          "time_s": 29.296404993,
+          "stage": "overloaded",
+          "from_id": "N1",
+          "to_id": "client"
+        }
+      ]
+    },
+    {
+      "id": 293263,
+      "shard_id": 3,
+      "leader": 3,
+      "read": false,
+      "created_s": 29.296627603,
+      "events": [
+        {
+          "time_s": 29.296627603,
+          "stage": "arrival",
+          "from_id": "client",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.296627603,
+          "stage": "gateway_wait",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.296678474,
+          "stage": "gateway_start",
+          "from_id": "gateway",
+          "to_id": "gateway"
+        },
+        {
+          "time_s": 29.29683856,
+          "stage": "gateway_done",
+          "from_id": "gateway",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.29683856,
+          "stage": "leader_cpu",
+          "from_id": "N3",
+          "to_id": "N3"
+        },
+        {
+          "time_s": 29.297013407,
+          "stage": "overloaded",
+          "from_id": "N3",
+          "to_id": "client"
+        }
+      ]
+    }
+  ],
+  "route_latency": [
+    {
+      "shard_id": 1,
+      "leader": 1,
+      "request_type": "read",
+      "stages": {
+        "client": {
+          "p50_ms": 2.482044,
+          "p95_ms": 60.815641,
+          "p99_ms": 68.59376914999994,
+          "p999_ms": 705.5149919200004,
+          "count": 20916
+        },
+        "gateway": {
+          "p50_ms": 0.2115785,
+          "p95_ms": 0.5567619999999998,
+          "p99_ms": 0.8006354999999991,
+          "p999_ms": 1.138368043000001,
+          "count": 23300,
+          "p50_wait_ms": 0.0510175,
+          "p50_service_ms": 0.143339
+        },
+        "leader_disk": {
+          "p50_ms": 57.7211085,
+          "p95_ms": 68.25378065000001,
+          "p99_ms": 702.9541217999999,
+          "p999_ms": 705.9050310140001,
+          "count": 2258,
+          "p50_wait_ms": 57.1803105,
+          "p50_service_ms": 0.4472975
+        },
+        "N1": {
+          "p50_ms": null,
+          "count": 0
+        },
+        "N2": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.008376345000000238,
+          "count": 23306,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        },
+        "N3": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.0072011750000002175,
+          "count": 23306,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        }
+      }
+    },
+    {
+      "shard_id": 1,
+      "leader": 1,
+      "request_type": "write",
+      "stages": {
+        "client": {
+          "p50_ms": 123.658035,
+          "p95_ms": 139.09314599999996,
+          "p99_ms": 839.86225652,
+          "p999_ms": 851.6785330880003,
+          "count": 5193
+        },
+        "gateway": {
+          "p50_ms": 0.214415,
+          "p95_ms": 0.5558905000000001,
+          "p99_ms": 0.8250865700000001,
+          "p999_ms": 1.1159362940000095,
+          "count": 10084,
+          "p50_wait_ms": 0.053518,
+          "p50_service_ms": 0.1439055
+        },
+        "leader_disk": {
+          "p50_ms": 57.812918,
+          "p95_ms": 68.0839837,
+          "p99_ms": 702.3265556599999,
+          "p999_ms": 704.9145021140001,
+          "count": 5147,
+          "p50_wait_ms": 57.318163,
+          "p50_service_ms": 0.442888
+        },
+        "N1": {
+          "p50_ms": null,
+          "count": 0
+        },
+        "N2": {
+          "p50_ms": 67.327329,
+          "p95_ms": 82.56570929999994,
+          "p99_ms": 702.6591161699997,
+          "p999_ms": 716.4168149010001,
+          "count": 5194,
+          "p50_wait_ms": 66.814601,
+          "p50_service_ms": 0.447941
+        },
+        "N3": {
+          "p50_ms": 67.124052,
+          "p95_ms": 80.3711927,
+          "p99_ms": 706.67304618,
+          "p999_ms": 716.8805868230005,
+          "count": 5188,
+          "p50_wait_ms": 66.6533685,
+          "p50_service_ms": 0.448476
+        }
+      }
+    },
+    {
+      "shard_id": 2,
+      "leader": 2,
+      "request_type": "read",
+      "stages": {
+        "client": {
+          "p50_ms": 2.484282,
+          "p95_ms": 61.509737400000006,
+          "p99_ms": 69.1849042,
+          "p999_ms": 697.4330916790003,
+          "count": 20922
+        },
+        "gateway": {
+          "p50_ms": 0.212061,
+          "p95_ms": 0.5662674999999999,
+          "p99_ms": 0.8163392499999985,
+          "p999_ms": 1.1554608210000035,
+          "count": 23318,
+          "p50_wait_ms": 0.0517745,
+          "p50_service_ms": 0.1433865
+        },
+        "leader_disk": {
+          "p50_ms": 58.671974,
+          "p95_ms": 69.338556,
+          "p99_ms": 694.69387752,
+          "p999_ms": 701.4700321720001,
+          "count": 2189,
+          "p50_wait_ms": 58.225619,
+          "p50_service_ms": 0.450882
+        },
+        "N1": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.008244404000000111,
+          "count": 23310,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        },
+        "N2": {
+          "p50_ms": null,
+          "count": 0
+        },
+        "N3": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.008864421000000079,
+          "count": 23310,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        }
+      }
+    },
+    {
+      "shard_id": 2,
+      "leader": 2,
+      "request_type": "write",
+      "stages": {
+        "client": {
+          "p50_ms": 123.607807,
+          "p95_ms": 144.416875,
+          "p99_ms": 849.22065088,
+          "p999_ms": 854.017379524,
+          "count": 4893
+        },
+        "gateway": {
+          "p50_ms": 0.2145555,
+          "p95_ms": 0.5644161000000002,
+          "p99_ms": 0.8216030399999998,
+          "p999_ms": 1.2645404320000249,
+          "count": 10104,
+          "p50_wait_ms": 0.054752,
+          "p50_service_ms": 0.144775
+        },
+        "leader_disk": {
+          "p50_ms": 58.561137,
+          "p95_ms": 68.9034975,
+          "p99_ms": 694.7587794,
+          "p999_ms": 701.5208539100003,
+          "count": 4831,
+          "p50_wait_ms": 58.032564,
+          "p50_service_ms": 0.44177
+        },
+        "N1": {
+          "p50_ms": 66.8655515,
+          "p95_ms": 80.54589275,
+          "p99_ms": 707.7624670299999,
+          "p999_ms": 714.834349588,
+          "count": 4894,
+          "p50_wait_ms": 66.3394645,
+          "p50_service_ms": 0.4477405
+        },
+        "N2": {
+          "p50_ms": null,
+          "count": 0
+        },
+        "N3": {
+          "p50_ms": 67.257433,
+          "p95_ms": 81.94347949999994,
+          "p99_ms": 710.0627317799998,
+          "p999_ms": 716.2196138260002,
+          "count": 4899,
+          "p50_wait_ms": 66.765293,
+          "p50_service_ms": 0.448386
+        }
+      }
+    },
+    {
+      "shard_id": 3,
+      "leader": 3,
+      "request_type": "read",
+      "stages": {
+        "client": {
+          "p50_ms": 2.484867,
+          "p95_ms": 61.679170150000004,
+          "p99_ms": 68.79272077999997,
+          "p999_ms": 701.9372532610007,
+          "count": 20812
+        },
+        "gateway": {
+          "p50_ms": 0.210758,
+          "p95_ms": 0.5565001999999999,
+          "p99_ms": 0.8009803999999999,
+          "p999_ms": 1.1392369920000072,
+          "count": 23169,
+          "p50_wait_ms": 0.052472,
+          "p50_service_ms": 0.143434
+        },
+        "leader_disk": {
+          "p50_ms": 58.628371,
+          "p95_ms": 67.696037,
+          "p99_ms": 699.15026,
+          "p999_ms": 705.1160265200001,
+          "count": 2241,
+          "p50_wait_ms": 58.10142,
+          "p50_service_ms": 0.447582
+        },
+        "N1": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.008460495000000035,
+          "count": 23168,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        },
+        "N2": {
+          "p50_ms": 0.00061,
+          "p95_ms": 0.00061,
+          "p99_ms": 0.00061,
+          "p999_ms": 0.0075858070000001864,
+          "count": 23168,
+          "p50_wait_ms": 0.0,
+          "p50_service_ms": 0.00061
+        },
+        "N3": {
+          "p50_ms": null,
+          "count": 0
+        }
+      }
+    },
+    {
+      "shard_id": 3,
+      "leader": 3,
+      "request_type": "write",
+      "stages": {
+        "client": {
+          "p50_ms": 124.1375165,
+          "p95_ms": 147.41657984999986,
+          "p99_ms": 848.61759593,
+          "p999_ms": 852.494753567,
+          "count": 4894
+        },
+        "gateway": {
+          "p50_ms": 0.2119455,
+          "p95_ms": 0.5698094499999999,
+          "p99_ms": 0.8399390399999999,
+          "p999_ms": 1.1471715190000036,
+          "count": 9952,
+          "p50_wait_ms": 0.0539855,
+          "p50_service_ms": 0.143603
+        },
+        "leader_disk": {
+          "p50_ms": 58.500393,
+          "p95_ms": 67.5533442,
+          "p99_ms": 699.84699064,
+          "p999_ms": 706.253159076,
+          "count": 4847,
+          "p50_wait_ms": 58.038456,
+          "p50_service_ms": 0.446558
+        },
+        "N1": {
+          "p50_ms": 67.010571,
+          "p95_ms": 81.338496,
+          "p99_ms": 708.0807256,
+          "p999_ms": 714.8934290880001,
+          "count": 4893,
+          "p50_wait_ms": 66.492708,
+          "p50_service_ms": 0.442643
+        },
+        "N2": {
+          "p50_ms": 67.689758,
+          "p95_ms": 85.0328396,
+          "p99_ms": 708.1623276400001,
+          "p999_ms": 716.5127676699999,
+          "count": 4895,
+          "p50_wait_ms": 67.193043,
+          "p50_service_ms": 0.446889
+        },
+        "N3": {
+          "p50_ms": null,
+          "count": 0
+        }
+      }
+    }
+  ],
+  "route_latency_window_s": 10.0,
+  "traffic_by_second": [
+    {
+      "second": 0,
+      "arrived": [
+        3260,
+        3309,
+        3421
+      ],
+      "successful": [
+        2747,
+        2727,
+        2634
+      ]
+    },
+    {
+      "second": 1,
+      "arrived": [
+        3267,
+        3257,
+        3329
+      ],
+      "successful": [
+        2630,
+        2693,
+        2723
+      ]
+    },
+    {
+      "second": 2,
+      "arrived": [
+        3276,
+        3344,
+        3226
+      ],
+      "successful": [
+        2766,
+        2712,
+        2563
+      ]
+    },
+    {
+      "second": 3,
+      "arrived": [
+        3384,
+        3257,
+        3506
+      ],
+      "successful": [
+        2850,
+        2663,
+        2723
+      ]
+    },
+    {
+      "second": 4,
+      "arrived": [
+        3389,
+        3294,
+        3425
+      ],
+      "successful": [
+        2824,
+        2730,
+        2715
+      ]
+    },
+    {
+      "second": 5,
+      "arrived": [
+        3337,
+        3356,
+        3303
+      ],
+      "successful": [
+        2842,
+        2733,
+        2619
+      ]
+    },
+    {
+      "second": 6,
+      "arrived": [
+        3379,
+        3239,
+        3284
+      ],
+      "successful": [
+        2710,
+        2692,
+        2590
+      ]
+    },
+    {
+      "second": 7,
+      "arrived": [
+        3395,
+        3307,
+        3291
+      ],
+      "successful": [
+        2684,
+        2741,
+        2664
+      ]
+    },
+    {
+      "second": 8,
+      "arrived": [
+        3376,
+        3284,
+        3299
+      ],
+      "successful": [
+        2705,
+        2670,
+        2720
+      ]
+    },
+    {
+      "second": 9,
+      "arrived": [
+        3269,
+        3348,
+        3304
+      ],
+      "successful": [
+        2691,
+        2599,
+        2783
+      ]
+    },
+    {
+      "second": 10,
+      "arrived": [
+        3376,
+        3303,
+        3390
+      ],
+      "successful": [
+        2780,
+        2619,
+        2654
+      ]
+    },
+    {
+      "second": 11,
+      "arrived": [
+        3379,
+        3296,
+        3411
+      ],
+      "successful": [
+        2702,
+        2763,
+        2694
+      ]
+    },
+    {
+      "second": 12,
+      "arrived": [
+        3319,
+        3279,
+        3503
+      ],
+      "successful": [
+        2707,
+        2662,
+        2878
+      ]
+    },
+    {
+      "second": 13,
+      "arrived": [
+        3457,
+        3307,
+        3309
+      ],
+      "successful": [
+        2756,
+        2742,
+        2726
+      ]
+    },
+    {
+      "second": 14,
+      "arrived": [
+        3370,
+        3303,
+        3336
+      ],
+      "successful": [
+        2656,
+        2702,
+        2712
+      ]
+    },
+    {
+      "second": 15,
+      "arrived": [
+        3393,
+        3262,
+        3424
+      ],
+      "successful": [
+        2682,
+        2710,
+        2705
+      ]
+    },
+    {
+      "second": 16,
+      "arrived": [
+        3428,
+        3411,
+        3262
+      ],
+      "successful": [
+        2734,
+        2833,
+        2648
+      ]
+    },
+    {
+      "second": 17,
+      "arrived": [
+        3326,
+        3462,
+        3348
+      ],
+      "successful": [
+        2564,
+        2837,
+        2701
+      ]
+    },
+    {
+      "second": 18,
+      "arrived": [
+        3344,
+        3294,
+        3309
+      ],
+      "successful": [
+        2715,
+        2752,
+        2618
+      ]
+    },
+    {
+      "second": 19,
+      "arrived": [
+        3415,
+        3297,
+        3351
+      ],
+      "successful": [
+        2753,
+        2755,
+        2650
+      ]
+    },
+    {
+      "second": 20,
+      "arrived": [
+        3340,
+        3295,
+        3318
+      ],
+      "successful": [
+        2686,
+        2663,
+        2765
+      ]
+    },
+    {
+      "second": 21,
+      "arrived": [
+        3265,
+        3396,
+        3343
+      ],
+      "successful": [
+        2709,
+        2775,
+        2635
+      ]
+    },
+    {
+      "second": 22,
+      "arrived": [
+        3332,
+        3287,
+        3260
+      ],
+      "successful": [
+        2745,
+        2636,
+        2584
+      ]
+    },
+    {
+      "second": 23,
+      "arrived": [
+        3376,
+        3291,
+        3229
+      ],
+      "successful": [
+        2695,
+        2773,
+        2690
+      ]
+    },
+    {
+      "second": 24,
+      "arrived": [
+        3327,
+        3260,
+        3276
+      ],
+      "successful": [
+        2667,
+        2676,
+        2734
+      ]
+    },
+    {
+      "second": 25,
+      "arrived": [
+        3295,
+        3417,
+        3254
+      ],
+      "successful": [
+        2712,
+        2765,
+        2656
+      ]
+    },
+    {
+      "second": 26,
+      "arrived": [
+        3363,
+        3432,
+        3350
+      ],
+      "successful": [
+        2880,
+        2623,
+        2690
+      ]
+    },
+    {
+      "second": 27,
+      "arrived": [
+        3434,
+        3266,
+        3335
+      ],
+      "successful": [
+        2724,
+        2581,
+        2695
+      ]
+    },
+    {
+      "second": 28,
+      "arrived": [
+        3353,
+        3445,
+        3372
+      ],
+      "successful": [
+        2028,
+        2071,
+        2011
+      ]
+    },
+    {
+      "second": 29,
+      "arrived": [
+        3299,
+        3329,
+        3383
+      ],
+      "successful": [
+        2263,
+        2252,
+        2246
+      ]
+    }
+  ],
+  "client_latency_by_second": [
+    {
+      "shard_id": 1,
+      "request_type": "read",
+      "points": [
+        {
+          "second": 0,
+          "count": 2124,
+          "p95_ms": 63.1645325,
+          "p99_ms": 67.18577135,
+          "p999_ms": 69.02860446200005
+        },
+        {
+          "second": 1,
+          "count": 2106,
+          "p95_ms": 61.664866,
+          "p99_ms": 66.7299803,
+          "p999_ms": 70.29474991500007
+        },
+        {
+          "second": 2,
+          "count": 2122,
+          "p95_ms": 62.16662724999999,
+          "p99_ms": 67.85781718999999,
+          "p999_ms": 70.534566158
+        },
+        {
+          "second": 3,
+          "count": 2213,
+          "p95_ms": 59.48713720000001,
+          "p99_ms": 66.5109742,
+          "p999_ms": 68.82454654000028
+        },
+        {
+          "second": 4,
+          "count": 2193,
+          "p95_ms": 62.5651448,
+          "p99_ms": 68.03923223999999,
+          "p999_ms": 71.4307209600001
+        },
+        {
+          "second": 5,
+          "count": 2177,
+          "p95_ms": 59.691327,
+          "p99_ms": 65.43827691999999,
+          "p999_ms": 69.15201846400001
+        },
+        {
+          "second": 6,
+          "count": 2109,
+          "p95_ms": 62.6550606,
+          "p99_ms": 67.46851628,
+          "p999_ms": 69.66404099600003
+        },
+        {
+          "second": 7,
+          "count": 2152,
+          "p95_ms": 63.93715864999999,
+          "p99_ms": 68.10828019,
+          "p999_ms": 70.26254201000005
+        },
+        {
+          "second": 8,
+          "count": 2116,
+          "p95_ms": 63.38095775,
+          "p99_ms": 68.06148655,
+          "p999_ms": 71.11518341000001
+        },
+        {
+          "second": 9,
+          "count": 2102,
+          "p95_ms": 63.23000655,
+          "p99_ms": 68.05110973999997,
+          "p999_ms": 70.7649843880004
+        },
+        {
+          "second": 10,
+          "count": 2134,
+          "p95_ms": 64.13964265,
+          "p99_ms": 67.7409532,
+          "p999_ms": 69.30453111200002
+        },
+        {
+          "second": 11,
+          "count": 2170,
+          "p95_ms": 63.136846850000005,
+          "p99_ms": 67.34495165999999,
+          "p999_ms": 73.29338229200026
+        },
+        {
+          "second": 12,
+          "count": 2149,
+          "p95_ms": 61.453749,
+          "p99_ms": 67.59083563999998,
+          "p999_ms": 72.22573506800003
+        },
+        {
+          "second": 13,
+          "count": 2221,
+          "p95_ms": 62.220741,
+          "p99_ms": 67.765967,
+          "p999_ms": 68.89433262000001
+        },
+        {
+          "second": 14,
+          "count": 2102,
+          "p95_ms": 62.349397599999996,
+          "p99_ms": 68.72080343999997,
+          "p999_ms": 71.32952544200013
+        },
+        {
+          "second": 15,
+          "count": 2112,
+          "p95_ms": 64.21581555,
+          "p99_ms": 68.57076222999999,
+          "p999_ms": 71.56461742800005
+        },
+        {
+          "second": 16,
+          "count": 2196,
+          "p95_ms": 61.69363875,
+          "p99_ms": 68.39718185000001,
+          "p999_ms": 69.46792609
+        },
+        {
+          "second": 17,
+          "count": 2048,
+          "p95_ms": 61.80248074999999,
+          "p99_ms": 68.31100665,
+          "p999_ms": 72.4486122850001
+        },
+        {
+          "second": 18,
+          "count": 2144,
+          "p95_ms": 60.91821789999999,
+          "p99_ms": 65.88085649000001,
+          "p999_ms": 69.7046598320001
+        },
+        {
+          "second": 19,
+          "count": 2182,
+          "p95_ms": 63.327243949999996,
+          "p99_ms": 67.86710504999999,
+          "p999_ms": 70.247701894
+        },
+        {
+          "second": 20,
+          "count": 2105,
+          "p95_ms": 61.9171386,
+          "p99_ms": 68.2047096,
+          "p999_ms": 71.22555881600006
+        },
+        {
+          "second": 21,
+          "count": 2073,
+          "p95_ms": 60.144454599999996,
+          "p99_ms": 66.469143,
+          "p999_ms": 70.7782074640001
+        },
+        {
+          "second": 22,
+          "count": 2131,
+          "p95_ms": 60.8366865,
+          "p99_ms": 65.75937839999997,
+          "p999_ms": 68.6147866700001
+        },
+        {
+          "second": 23,
+          "count": 2149,
+          "p95_ms": 63.569218399999976,
+          "p99_ms": 70.62406504,
+          "p999_ms": 72.25239026
+        },
+        {
+          "second": 24,
+          "count": 2061,
+          "p95_ms": 62.96454,
+          "p99_ms": 69.84578520000001,
+          "p999_ms": 71.7004297
+        },
+        {
+          "second": 25,
+          "count": 2129,
+          "p95_ms": 60.707185599999995,
+          "p99_ms": 66.31053219999997,
+          "p999_ms": 69.15385645600003
+        },
+        {
+          "second": 26,
+          "count": 2160,
+          "p95_ms": 60.520499699999995,
+          "p99_ms": 65.45523125999999,
+          "p999_ms": 68.23086192800017
+        },
+        {
+          "second": 27,
+          "count": 2208,
+          "p95_ms": 60.78682810000001,
+          "p99_ms": 124.35511340999983,
+          "p999_ms": 130.6163135710003
+        },
+        {
+          "second": 28,
+          "count": 1914,
+          "p95_ms": 2.9362564499999997,
+          "p99_ms": 142.88990353999995,
+          "p999_ms": 708.3941550870002
+        },
+        {
+          "second": 29,
+          "count": 1986,
+          "p95_ms": 37.59197125,
+          "p99_ms": 165.60530675005742,
+          "p999_ms": 706.8799150750001
+        }
+      ]
+    },
+    {
+      "shard_id": 1,
+      "request_type": "write",
+      "points": [
+        {
+          "second": 0,
+          "count": 623,
+          "p95_ms": 129.4730142,
+          "p99_ms": 133.21130291999998,
+          "p999_ms": 134.480443126
+        },
+        {
+          "second": 1,
+          "count": 524,
+          "p95_ms": 128.65401195,
+          "p99_ms": 130.49390051,
+          "p999_ms": 132.08624384700016
+        },
+        {
+          "second": 2,
+          "count": 644,
+          "p95_ms": 136.51283025,
+          "p99_ms": 140.10820026000002,
+          "p999_ms": 141.49303108800004
+        },
+        {
+          "second": 3,
+          "count": 637,
+          "p95_ms": 136.2675022,
+          "p99_ms": 141.53996192,
+          "p999_ms": 142.231268384
+        },
+        {
+          "second": 4,
+          "count": 631,
+          "p95_ms": 133.7568015,
+          "p99_ms": 137.90075919999998,
+          "p999_ms": 138.86084583000004
+        },
+        {
+          "second": 5,
+          "count": 665,
+          "p95_ms": 128.2062952,
+          "p99_ms": 130.8876782,
+          "p999_ms": 133.48467581600005
+        },
+        {
+          "second": 6,
+          "count": 601,
+          "p95_ms": 132.102482,
+          "p99_ms": 134.78622,
+          "p999_ms": 135.84900600000006
+        },
+        {
+          "second": 7,
+          "count": 532,
+          "p95_ms": 138.36307055,
+          "p99_ms": 141.94141764,
+          "p999_ms": 144.098432417
+        },
+        {
+          "second": 8,
+          "count": 589,
+          "p95_ms": 136.9068752,
+          "p99_ms": 139.53567644,
+          "p999_ms": 141.37338512
+        },
+        {
+          "second": 9,
+          "count": 589,
+          "p95_ms": 133.78794340000002,
+          "p99_ms": 135.296532,
+          "p999_ms": 136.119535888
+        },
+        {
+          "second": 10,
+          "count": 646,
+          "p95_ms": 136.46410025,
+          "p99_ms": 140.98100725,
+          "p999_ms": 142.14394141500003
+        },
+        {
+          "second": 11,
+          "count": 532,
+          "p95_ms": 136.04149255000002,
+          "p99_ms": 138.87155461999998,
+          "p999_ms": 139.321855789
+        },
+        {
+          "second": 12,
+          "count": 558,
+          "p95_ms": 139.82706535,
+          "p99_ms": 143.46329539999996,
+          "p999_ms": 144.97929712600003
+        },
+        {
+          "second": 13,
+          "count": 535,
+          "p95_ms": 133.7795942,
+          "p99_ms": 137.42285485999997,
+          "p999_ms": 138.583890126
+        },
+        {
+          "second": 14,
+          "count": 554,
+          "p95_ms": 134.1601566,
+          "p99_ms": 135.63434586000002,
+          "p999_ms": 136.311362478
+        },
+        {
+          "second": 15,
+          "count": 570,
+          "p95_ms": 135.4005546,
+          "p99_ms": 137.10737453,
+          "p999_ms": 138.35634931100003
+        },
+        {
+          "second": 16,
+          "count": 538,
+          "p95_ms": 133.31400865,
+          "p99_ms": 134.72484756,
+          "p999_ms": 135.14698353100002
+        },
+        {
+          "second": 17,
+          "count": 516,
+          "p95_ms": 137.362937,
+          "p99_ms": 139.5059134,
+          "p999_ms": 141.428591075
+        },
+        {
+          "second": 18,
+          "count": 571,
+          "p95_ms": 128.483515,
+          "p99_ms": 130.9337096,
+          "p999_ms": 134.00357413000003
+        },
+        {
+          "second": 19,
+          "count": 571,
+          "p95_ms": 133.705278,
+          "p99_ms": 135.3473596,
+          "p999_ms": 136.44210002
+        },
+        {
+          "second": 20,
+          "count": 581,
+          "p95_ms": 133.965489,
+          "p99_ms": 135.999328,
+          "p999_ms": 139.75061116000003
+        },
+        {
+          "second": 21,
+          "count": 636,
+          "p95_ms": 130.71227275,
+          "p99_ms": 133.0984572,
+          "p999_ms": 134.03203705
+        },
+        {
+          "second": 22,
+          "count": 614,
+          "p95_ms": 130.8685006,
+          "p99_ms": 132.73287018000002,
+          "p999_ms": 133.47533774100003
+        },
+        {
+          "second": 23,
+          "count": 546,
+          "p95_ms": 136.8084745,
+          "p99_ms": 138.7177391,
+          "p999_ms": 139.21765081
+        },
+        {
+          "second": 24,
+          "count": 606,
+          "p95_ms": 137.256755,
+          "p99_ms": 139.18127675,
+          "p999_ms": 140.05945521500004
+        },
+        {
+          "second": 25,
+          "count": 583,
+          "p95_ms": 134.4626115,
+          "p99_ms": 139.77568433999997,
+          "p999_ms": 142.19943875200002
+        },
+        {
+          "second": 26,
+          "count": 720,
+          "p95_ms": 132.06587725,
+          "p99_ms": 133.62359515999998,
+          "p999_ms": 134.444270728
+        },
+        {
+          "second": 27,
+          "count": 516,
+          "p95_ms": 132.863278,
+          "p99_ms": 194.57081780000001,
+          "p999_ms": 196.684666155
+        },
+        {
+          "second": 28,
+          "count": 114,
+          "p95_ms": 849.81895375,
+          "p99_ms": 852.8363318500001,
+          "p999_ms": 853.9993044170001
+        },
+        {
+          "second": 29,
+          "count": 277,
+          "p95_ms": 849.5510412000001,
+          "p99_ms": 851.822672,
+          "p999_ms": 852.305115216
+        }
+      ]
+    },
+    {
+      "shard_id": 2,
+      "request_type": "read",
+      "points": [
+        {
+          "second": 0,
+          "count": 2140,
+          "p95_ms": 60.17802095,
+          "p99_ms": 66.83205228000001,
+          "p999_ms": 68.64447108700003
+        },
+        {
+          "second": 1,
+          "count": 2110,
+          "p95_ms": 59.304772449999994,
+          "p99_ms": 66.28248557999999,
+          "p999_ms": 68.164592476
+        },
+        {
+          "second": 2,
+          "count": 2153,
+          "p95_ms": 63.19335419999999,
+          "p99_ms": 67.2226864,
+          "p999_ms": 70.76790144000002
+        },
+        {
+          "second": 3,
+          "count": 2065,
+          "p95_ms": 61.1001876,
+          "p99_ms": 66.84655472,
+          "p999_ms": 72.10724328000006
+        },
+        {
+          "second": 4,
+          "count": 2147,
+          "p95_ms": 61.083792,
+          "p99_ms": 66.08473988,
+          "p999_ms": 68.41012863400003
+        },
+        {
+          "second": 5,
+          "count": 2126,
+          "p95_ms": 64.60945125,
+          "p99_ms": 69.84176375,
+          "p999_ms": 71.39094725000002
+        },
+        {
+          "second": 6,
+          "count": 2059,
+          "p95_ms": 60.412926399999996,
+          "p99_ms": 68.67406352,
+          "p999_ms": 72.43569524600001
+        },
+        {
+          "second": 7,
+          "count": 2121,
+          "p95_ms": 63.455436,
+          "p99_ms": 67.41928320000002,
+          "p999_ms": 70.81844636000004
+        },
+        {
+          "second": 8,
+          "count": 2084,
+          "p95_ms": 60.83101565,
+          "p99_ms": 67.97607048,
+          "p999_ms": 70.03564402700005
+        },
+        {
+          "second": 9,
+          "count": 2117,
+          "p95_ms": 63.2507396,
+          "p99_ms": 69.08466880000002,
+          "p999_ms": 72.37436902800002
+        },
+        {
+          "second": 10,
+          "count": 2110,
+          "p95_ms": 61.47228975,
+          "p99_ms": 65.89529902999999,
+          "p999_ms": 68.83169281300003
+        },
+        {
+          "second": 11,
+          "count": 2131,
+          "p95_ms": 61.535213,
+          "p99_ms": 65.6005001,
+          "p999_ms": 69.3138494600001
+        },
+        {
+          "second": 12,
+          "count": 2094,
+          "p95_ms": 62.959141849999995,
+          "p99_ms": 67.79099292000002,
+          "p999_ms": 70.94915707600005
+        },
+        {
+          "second": 13,
+          "count": 2158,
+          "p95_ms": 61.12878390000001,
+          "p99_ms": 66.0851279,
+          "p999_ms": 69.9305238550003
+        },
+        {
+          "second": 14,
+          "count": 2107,
+          "p95_ms": 61.933477799999984,
+          "p99_ms": 67.55791300000001,
+          "p999_ms": 70.10643285400006
+        },
+        {
+          "second": 15,
+          "count": 2090,
+          "p95_ms": 60.9465656,
+          "p99_ms": 65.32540915000001,
+          "p999_ms": 67.94017921200003
+        },
+        {
+          "second": 16,
+          "count": 2202,
+          "p95_ms": 59.091798899999986,
+          "p99_ms": 65.09313096,
+          "p999_ms": 70.2243899490002
+        },
+        {
+          "second": 17,
+          "count": 2206,
+          "p95_ms": 60.519817,
+          "p99_ms": 65.78647975,
+          "p999_ms": 68.89119523000006
+        },
+        {
+          "second": 18,
+          "count": 2122,
+          "p95_ms": 60.3685542,
+          "p99_ms": 68.42510308,
+          "p999_ms": 73.05444181500012
+        },
+        {
+          "second": 19,
+          "count": 2152,
+          "p95_ms": 61.8097076,
+          "p99_ms": 66.40622799999996,
+          "p999_ms": 73.97216290300001
+        },
+        {
+          "second": 20,
+          "count": 2105,
+          "p95_ms": 62.260501,
+          "p99_ms": 69.49501076,
+          "p999_ms": 71.07209281600001
+        },
+        {
+          "second": 21,
+          "count": 2154,
+          "p95_ms": 59.98309154999999,
+          "p99_ms": 65.52184151999997,
+          "p999_ms": 67.80854936200008
+        },
+        {
+          "second": 22,
+          "count": 2059,
+          "p95_ms": 61.4731601,
+          "p99_ms": 66.78697874000001,
+          "p999_ms": 70.08760899
+        },
+        {
+          "second": 23,
+          "count": 2148,
+          "p95_ms": 60.605506399999996,
+          "p99_ms": 67.68359183000001,
+          "p999_ms": 72.012597593
+        },
+        {
+          "second": 24,
+          "count": 2082,
+          "p95_ms": 62.435214,
+          "p99_ms": 66.26509363000001,
+          "p999_ms": 68.61686717300006
+        },
+        {
+          "second": 25,
+          "count": 2174,
+          "p95_ms": 61.99016845,
+          "p99_ms": 68.31516409000001,
+          "p999_ms": 70.77099415300009
+        },
+        {
+          "second": 26,
+          "count": 2168,
+          "p95_ms": 65.70410290000001,
+          "p99_ms": 71.28157147,
+          "p999_ms": 73.456838888
+        },
+        {
+          "second": 27,
+          "count": 2102,
+          "p95_ms": 62.46008944999997,
+          "p99_ms": 73.11012695999996,
+          "p999_ms": 140.145774557
+        },
+        {
+          "second": 28,
+          "count": 1953,
+          "p95_ms": 2.953202599999999,
+          "p99_ms": 142.67461228,
+          "p999_ms": 704.286622416
+        },
+        {
+          "second": 29,
+          "count": 1977,
+          "p95_ms": 50.93567599999981,
+          "p99_ms": 695.08568036,
+          "p999_ms": 700.586852256
+        }
+      ]
+    },
+    {
+      "shard_id": 2,
+      "request_type": "write",
+      "points": [
+        {
+          "second": 0,
+          "count": 587,
+          "p95_ms": 129.8487425,
+          "p99_ms": 131.41059176,
+          "p999_ms": 133.03120478600005
+        },
+        {
+          "second": 1,
+          "count": 583,
+          "p95_ms": 127.7290993,
+          "p99_ms": 130.38550809999995,
+          "p999_ms": 134.18878360400006
+        },
+        {
+          "second": 2,
+          "count": 559,
+          "p95_ms": 135.94310140000002,
+          "p99_ms": 138.00820562,
+          "p999_ms": 139.84615155
+        },
+        {
+          "second": 3,
+          "count": 598,
+          "p95_ms": 131.70907895,
+          "p99_ms": 134.8256215,
+          "p999_ms": 135.44362861000002
+        },
+        {
+          "second": 4,
+          "count": 583,
+          "p95_ms": 130.2608434,
+          "p99_ms": 131.70647768,
+          "p999_ms": 132.66059690000003
+        },
+        {
+          "second": 5,
+          "count": 607,
+          "p95_ms": 137.1497278,
+          "p99_ms": 141.01460129999998,
+          "p999_ms": 143.920338296
+        },
+        {
+          "second": 6,
+          "count": 633,
+          "p95_ms": 133.05748,
+          "p99_ms": 134.12397328,
+          "p999_ms": 135.97509133600002
+        },
+        {
+          "second": 7,
+          "count": 620,
+          "p95_ms": 139.44330044999998,
+          "p99_ms": 140.96949819,
+          "p999_ms": 142.72392299800003
+        },
+        {
+          "second": 8,
+          "count": 586,
+          "p95_ms": 129.794304,
+          "p99_ms": 133.81456565,
+          "p999_ms": 136.3989359800001
+        },
+        {
+          "second": 9,
+          "count": 482,
+          "p95_ms": 134.7407565,
+          "p99_ms": 137.57421166,
+          "p999_ms": 141.35303730900011
+        },
+        {
+          "second": 10,
+          "count": 509,
+          "p95_ms": 134.848792,
+          "p99_ms": 136.54762488,
+          "p999_ms": 136.828595252
+        },
+        {
+          "second": 11,
+          "count": 632,
+          "p95_ms": 133.0012898,
+          "p99_ms": 135.12809413999997,
+          "p999_ms": 138.33389334800003
+        },
+        {
+          "second": 12,
+          "count": 568,
+          "p95_ms": 135.92741925,
+          "p99_ms": 138.76038005,
+          "p999_ms": 139.629130063
+        },
+        {
+          "second": 13,
+          "count": 584,
+          "p95_ms": 133.29222045,
+          "p99_ms": 134.4437669,
+          "p999_ms": 134.89969081499999
+        },
+        {
+          "second": 14,
+          "count": 595,
+          "p95_ms": 135.80982559999998,
+          "p99_ms": 137.89895654,
+          "p999_ms": 139.36546638000002
+        },
+        {
+          "second": 15,
+          "count": 620,
+          "p95_ms": 132.25514385,
+          "p99_ms": 135.43218096999996,
+          "p999_ms": 137.18257914900002
+        },
+        {
+          "second": 16,
+          "count": 631,
+          "p95_ms": 128.4482745,
+          "p99_ms": 131.3037756,
+          "p999_ms": 132.46970525000003
+        },
+        {
+          "second": 17,
+          "count": 631,
+          "p95_ms": 134.4818605,
+          "p99_ms": 138.5219065,
+          "p999_ms": 139.58017599000004
+        },
+        {
+          "second": 18,
+          "count": 630,
+          "p95_ms": 131.04175659999999,
+          "p99_ms": 132.26774839,
+          "p999_ms": 133.48350534900004
+        },
+        {
+          "second": 19,
+          "count": 603,
+          "p95_ms": 135.4949019,
+          "p99_ms": 137.18817016,
+          "p999_ms": 137.84669206000004
+        },
+        {
+          "second": 20,
+          "count": 558,
+          "p95_ms": 134.44254005000002,
+          "p99_ms": 137.18540473,
+          "p999_ms": 140.32870741100004
+        },
+        {
+          "second": 21,
+          "count": 621,
+          "p95_ms": 128.616536,
+          "p99_ms": 131.57776359999997,
+          "p999_ms": 134.33357384000007
+        },
+        {
+          "second": 22,
+          "count": 577,
+          "p95_ms": 134.29988,
+          "p99_ms": 137.49545576,
+          "p999_ms": 139.05753298400023
+        },
+        {
+          "second": 23,
+          "count": 625,
+          "p95_ms": 131.6794086,
+          "p99_ms": 134.2060702,
+          "p999_ms": 135.61798572800004
+        },
+        {
+          "second": 24,
+          "count": 594,
+          "p95_ms": 131.90208810000001,
+          "p99_ms": 133.57304074,
+          "p999_ms": 134.777616001
+        },
+        {
+          "second": 25,
+          "count": 591,
+          "p95_ms": 133.4174145,
+          "p99_ms": 136.2204579,
+          "p999_ms": 137.81157125
+        },
+        {
+          "second": 26,
+          "count": 455,
+          "p95_ms": 137.88872679999997,
+          "p99_ms": 139.58993994,
+          "p999_ms": 140.104115826
+        },
+        {
+          "second": 27,
+          "count": 479,
+          "p95_ms": 132.2174727,
+          "p99_ms": 200.48323154,
+          "p999_ms": 202.169419744
+        },
+        {
+          "second": 28,
+          "count": 118,
+          "p95_ms": 853.87184375,
+          "p99_ms": 854.59644085,
+          "p999_ms": 854.71486492
+        },
+        {
+          "second": 29,
+          "count": 275,
+          "p95_ms": 850.0895488,
+          "p99_ms": 852.21914444,
+          "p999_ms": 853.172205648
+        }
+      ]
+    },
+    {
+      "shard_id": 3,
+      "request_type": "read",
+      "points": [
+        {
+          "second": 0,
+          "count": 2170,
+          "p95_ms": 63.19493629999999,
+          "p99_ms": 68.82651575999999,
+          "p999_ms": 73.89093111100004
+        },
+        {
+          "second": 1,
+          "count": 2093,
+          "p95_ms": 62.03589559999999,
+          "p99_ms": 67.53682752,
+          "p999_ms": 70.01745564400002
+        },
+        {
+          "second": 2,
+          "count": 2038,
+          "p95_ms": 64.99322154999999,
+          "p99_ms": 68.55274069999999,
+          "p999_ms": 72.28981807800001
+        },
+        {
+          "second": 3,
+          "count": 2197,
+          "p95_ms": 62.8887222,
+          "p99_ms": 69.52806508,
+          "p999_ms": 71.90935938800001
+        },
+        {
+          "second": 4,
+          "count": 2191,
+          "p95_ms": 61.001364,
+          "p99_ms": 67.7871435,
+          "p999_ms": 69.80954062000006
+        },
+        {
+          "second": 5,
+          "count": 2138,
+          "p95_ms": 63.993651299999996,
+          "p99_ms": 67.87969031,
+          "p999_ms": 72.56568970000033
+        },
+        {
+          "second": 6,
+          "count": 2068,
+          "p95_ms": 62.85908929999999,
+          "p99_ms": 67.29457597,
+          "p999_ms": 70.48222516000037
+        },
+        {
+          "second": 7,
+          "count": 2105,
+          "p95_ms": 61.7764744,
+          "p99_ms": 67.9279642,
+          "p999_ms": 70.48950092000008
+        },
+        {
+          "second": 8,
+          "count": 2164,
+          "p95_ms": 59.925039149999996,
+          "p99_ms": 65.47780669,
+          "p999_ms": 69.00210817500053
+        },
+        {
+          "second": 9,
+          "count": 2150,
+          "p95_ms": 63.206655399999995,
+          "p99_ms": 66.55889135999996,
+          "p999_ms": 68.53497083600001
+        },
+        {
+          "second": 10,
+          "count": 2099,
+          "p95_ms": 61.9716518,
+          "p99_ms": 67.20464290000001,
+          "p999_ms": 69.391324338
+        },
+        {
+          "second": 11,
+          "count": 2154,
+          "p95_ms": 63.670461599999996,
+          "p99_ms": 67.00224322999998,
+          "p999_ms": 68.876590144
+        },
+        {
+          "second": 12,
+          "count": 2265,
+          "p95_ms": 62.05210579999995,
+          "p99_ms": 68.16787640000001,
+          "p999_ms": 72.3082238640001
+        },
+        {
+          "second": 13,
+          "count": 2133,
+          "p95_ms": 61.16238579999998,
+          "p99_ms": 67.30578387999999,
+          "p999_ms": 71.40440146800013
+        },
+        {
+          "second": 14,
+          "count": 2143,
+          "p95_ms": 60.65466579999997,
+          "p99_ms": 66.26769725999999,
+          "p999_ms": 69.28375357000004
+        },
+        {
+          "second": 15,
+          "count": 2160,
+          "p95_ms": 63.81531014999995,
+          "p99_ms": 68.76989517999999,
+          "p999_ms": 70.40690752700004
+        },
+        {
+          "second": 16,
+          "count": 2076,
+          "p95_ms": 58.76235475,
+          "p99_ms": 66.161065,
+          "p999_ms": 71.8561375000001
+        },
+        {
+          "second": 17,
+          "count": 2115,
+          "p95_ms": 60.790961499999995,
+          "p99_ms": 66.46396506,
+          "p999_ms": 70.9659197160001
+        },
+        {
+          "second": 18,
+          "count": 2125,
+          "p95_ms": 62.143165,
+          "p99_ms": 68.57216572,
+          "p999_ms": 70.70475146000005
+        },
+        {
+          "second": 19,
+          "count": 2119,
+          "p95_ms": 63.366249100000005,
+          "p99_ms": 67.51803834,
+          "p999_ms": 70.580121356
+        },
+        {
+          "second": 20,
+          "count": 2168,
+          "p95_ms": 60.619737750000006,
+          "p99_ms": 67.08858461999998,
+          "p999_ms": 70.745099812
+        },
+        {
+          "second": 21,
+          "count": 2111,
+          "p95_ms": 60.9641825,
+          "p99_ms": 66.7706758,
+          "p999_ms": 68.86621216000003
+        },
+        {
+          "second": 22,
+          "count": 2036,
+          "p95_ms": 61.8127755,
+          "p99_ms": 68.23870325,
+          "p999_ms": 71.53003385500008
+        },
+        {
+          "second": 23,
+          "count": 2100,
+          "p95_ms": 62.32579985,
+          "p99_ms": 69.08481875999999,
+          "p999_ms": 70.95797925100003
+        },
+        {
+          "second": 24,
+          "count": 2139,
+          "p95_ms": 61.727814,
+          "p99_ms": 68.37121944,
+          "p999_ms": 69.95847399200001
+        },
+        {
+          "second": 25,
+          "count": 2085,
+          "p95_ms": 62.47155059999999,
+          "p99_ms": 67.88043999999998,
+          "p999_ms": 71.59187975600008
+        },
+        {
+          "second": 26,
+          "count": 2143,
+          "p95_ms": 63.985830899999996,
+          "p99_ms": 68.42801139999999,
+          "p999_ms": 72.82588276200036
+        },
+        {
+          "second": 27,
+          "count": 2145,
+          "p95_ms": 62.420102,
+          "p99_ms": 105.18293675999664,
+          "p999_ms": 139.94869680000005
+        },
+        {
+          "second": 28,
+          "count": 1891,
+          "p95_ms": 2.99246,
+          "p99_ms": 143.7950959999998,
+          "p999_ms": 707.8730951900001
+        },
+        {
+          "second": 29,
+          "count": 1994,
+          "p95_ms": 3.1229584499999974,
+          "p99_ms": 70.02656981999999,
+          "p999_ms": 704.3250793430002
+        }
+      ]
+    },
+    {
+      "shard_id": 3,
+      "request_type": "write",
+      "points": [
+        {
+          "second": 0,
+          "count": 464,
+          "p95_ms": 134.37850185,
+          "p99_ms": 136.62978174,
+          "p999_ms": 137.85974323300002
+        },
+        {
+          "second": 1,
+          "count": 630,
+          "p95_ms": 133.09405135,
+          "p99_ms": 134.26745357,
+          "p999_ms": 136.02172099600006
+        },
+        {
+          "second": 2,
+          "count": 525,
+          "p95_ms": 138.24400479999997,
+          "p99_ms": 140.7032978,
+          "p999_ms": 141.238816976
+        },
+        {
+          "second": 3,
+          "count": 526,
+          "p95_ms": 134.01873275,
+          "p99_ms": 136.44473625,
+          "p999_ms": 138.04340162500003
+        },
+        {
+          "second": 4,
+          "count": 524,
+          "p95_ms": 130.5738498,
+          "p99_ms": 132.57773766,
+          "p999_ms": 133.594650777
+        },
+        {
+          "second": 5,
+          "count": 481,
+          "p95_ms": 133.528481,
+          "p99_ms": 135.471829,
+          "p999_ms": 135.85109784
+        },
+        {
+          "second": 6,
+          "count": 522,
+          "p95_ms": 130.7923379,
+          "p99_ms": 132.18517342,
+          "p999_ms": 132.887514148
+        },
+        {
+          "second": 7,
+          "count": 559,
+          "p95_ms": 133.1154789,
+          "p99_ms": 134.94864552,
+          "p999_ms": 135.615617052
+        },
+        {
+          "second": 8,
+          "count": 556,
+          "p95_ms": 131.522643,
+          "p99_ms": 134.56760505000003,
+          "p999_ms": 135.53731599
+        },
+        {
+          "second": 9,
+          "count": 633,
+          "p95_ms": 131.7006748,
+          "p99_ms": 132.951518,
+          "p999_ms": 134.99263567199998
+        },
+        {
+          "second": 10,
+          "count": 555,
+          "p95_ms": 132.985893,
+          "p99_ms": 134.71429154,
+          "p999_ms": 135.84236609200005
+        },
+        {
+          "second": 11,
+          "count": 540,
+          "p95_ms": 137.75751105,
+          "p99_ms": 141.34410599,
+          "p999_ms": 141.846185107
+        },
+        {
+          "second": 12,
+          "count": 613,
+          "p95_ms": 137.273634,
+          "p99_ms": 140.7315276,
+          "p999_ms": 141.88215119999998
+        },
+        {
+          "second": 13,
+          "count": 593,
+          "p95_ms": 134.182806,
+          "p99_ms": 135.68455516,
+          "p999_ms": 137.79015474399998
+        },
+        {
+          "second": 14,
+          "count": 569,
+          "p95_ms": 132.1454914,
+          "p99_ms": 133.94023136,
+          "p999_ms": 134.806213496
+        },
+        {
+          "second": 15,
+          "count": 545,
+          "p95_ms": 135.17769380000001,
+          "p99_ms": 136.694026,
+          "p999_ms": 138.387988008
+        },
+        {
+          "second": 16,
+          "count": 572,
+          "p95_ms": 130.1594781,
+          "p99_ms": 131.30220408,
+          "p999_ms": 132.57869974700003
+        },
+        {
+          "second": 17,
+          "count": 586,
+          "p95_ms": 133.92661325,
+          "p99_ms": 136.3125406,
+          "p999_ms": 136.82536904500003
+        },
+        {
+          "second": 18,
+          "count": 493,
+          "p95_ms": 131.3480434,
+          "p99_ms": 133.76621444,
+          "p999_ms": 134.29360398
+        },
+        {
+          "second": 19,
+          "count": 531,
+          "p95_ms": 134.307755,
+          "p99_ms": 135.2219675,
+          "p999_ms": 135.87163318
+        },
+        {
+          "second": 20,
+          "count": 597,
+          "p95_ms": 137.8066146,
+          "p99_ms": 139.79166239999998,
+          "p999_ms": 142.268404368
+        },
+        {
+          "second": 21,
+          "count": 524,
+          "p95_ms": 132.8668983,
+          "p99_ms": 135.70809566999998,
+          "p999_ms": 137.563120963
+        },
+        {
+          "second": 22,
+          "count": 548,
+          "p95_ms": 134.6399237,
+          "p99_ms": 136.31495794999998,
+          "p999_ms": 138.14901781400002
+        },
+        {
+          "second": 23,
+          "count": 590,
+          "p95_ms": 133.43045149999998,
+          "p99_ms": 135.4005762,
+          "p999_ms": 136.736925172
+        },
+        {
+          "second": 24,
+          "count": 595,
+          "p95_ms": 133.5904075,
+          "p99_ms": 135.50553642,
+          "p999_ms": 136.24089461000005
+        },
+        {
+          "second": 25,
+          "count": 571,
+          "p95_ms": 133.038177,
+          "p99_ms": 136.61705539999997,
+          "p999_ms": 137.38833734
+        },
+        {
+          "second": 26,
+          "count": 547,
+          "p95_ms": 136.5509323,
+          "p99_ms": 138.60983118000001,
+          "p999_ms": 139.281986186
+        },
+        {
+          "second": 27,
+          "count": 550,
+          "p95_ms": 131.950268,
+          "p99_ms": 191.87822064,
+          "p999_ms": 194.370627226
+        },
+        {
+          "second": 28,
+          "count": 120,
+          "p95_ms": 852.4089507,
+          "p99_ms": 853.40095776,
+          "p999_ms": 853.748026946
+        },
+        {
+          "second": 29,
+          "count": 252,
+          "p95_ms": 848.8459399,
+          "p99_ms": 850.6305399600001,
+          "p999_ms": 851.371362137
+        }
+      ]
+    }
+  ],
+  "gateway": {
+    "queued": 0,
+    "active": 0,
+    "capacity": 2,
+    "utilization": 0.75061050955,
+    "busy_channel_s": 45.036630573,
+    "capacity_channel_s": 60.0,
+    "mean_queue": 1.0823710433666667
+  },
+  "shards": [
+    {
+      "id": 1,
+      "leader": 1,
+      "arrived": 100523,
+      "admitted": 100523,
+      "successful": 80705,
+      "timeouts": 0,
+      "unknown": 0,
+      "overload_rejections": 19818,
+      "commit_index": 16882,
+      "observed_arrived": 100523,
+      "observed_admitted": 100523,
+      "observed_replies": 80607,
+      "observed_timeouts": 0,
+      "observed_unknown": 0,
+      "observed_overload_rejections": 19818,
+      "timeout_fraction": 0.0,
+      "in_rate": 3350.766666666667,
+      "admission_rate": 3350.766666666667,
+      "success_rate": 2686.9,
+      "p95_read_ms": 61.97870009999999,
+      "p95_write_ms": 135.5460224
+    },
+    {
+      "id": 2,
+      "leader": 2,
+      "arrived": 99627,
+      "admitted": 99627,
+      "successful": 80256,
+      "timeouts": 0,
+      "unknown": 0,
+      "overload_rejections": 19371,
+      "commit_index": 16800,
+      "observed_arrived": 99627,
+      "observed_admitted": 99627,
+      "observed_replies": 80150,
+      "observed_timeouts": 0,
+      "observed_unknown": 0,
+      "observed_overload_rejections": 19371,
+      "timeout_fraction": 0.0,
+      "in_rate": 3320.9,
+      "admission_rate": 3320.9,
+      "success_rate": 2671.6666666666665,
+      "p95_read_ms": 61.408987249999996,
+      "p95_write_ms": 134.78975815
+    },
+    {
+      "id": 3,
+      "leader": 3,
+      "arrived": 100151,
+      "admitted": 100151,
+      "successful": 79516,
+      "timeouts": 0,
+      "unknown": 0,
+      "overload_rejections": 20635,
+      "commit_index": 15978,
+      "observed_arrived": 100151,
+      "observed_admitted": 100151,
+      "observed_replies": 79426,
+      "observed_timeouts": 0,
+      "observed_unknown": 0,
+      "observed_overload_rejections": 20635,
+      "timeout_fraction": 0.0,
+      "in_rate": 3338.366666666667,
+      "admission_rate": 3338.366666666667,
+      "success_rate": 2647.5333333333333,
+      "p95_read_ms": 62.27331334999998,
+      "p95_write_ms": 134.89116005
+    }
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "cpu": {
+        "queued": 0,
+        "active": 0,
+        "capacity": 2,
+        "utilization": 0.4998076928333333,
+        "busy_channel_s": 29.98846157,
+        "capacity_channel_s": 60.0,
+        "mean_queue": 0.14563543456666667
+      },
+      "disk": {
+        "queued": 2,
+        "active": 1,
+        "capacity": 1,
+        "utilization": 0.9999884633666667,
+        "busy_channel_s": 29.999653901,
+        "capacity_channel_s": 30.0,
+        "mean_queue": 123.68807017023333,
+        "current": {
+          "shard_id": 2,
+          "replica_id": "S2/N1",
+          "kind": "fsync",
+          "start_s": 30.103866069,
+          "finish_s": 30.104466549
+        },
+        "replicas": [
+          {
+            "shard_id": 1,
+            "replica_id": "S1/N1",
+            "queued": 0,
+            "busy_s": 12.962986784,
+            "operations": {
+              "fsync": {
+                "completed": 16882,
+                "mean_wait_ms": 59.452335195652175,
+                "mean_service_ms": 0.4984846538324843,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 7698,
+                "mean_wait_ms": 59.714688384515455,
+                "mean_service_ms": 0.5020011478306053,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 53.325541,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 73.16449,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 509952,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16882,
+            "applied_index": 16882,
+            "apply_lag": 0
+          },
+          {
+            "shard_id": 2,
+            "replica_id": "S2/N1",
+            "queued": 2,
+            "busy_s": 9.085362283,
+            "operations": {
+              "fsync": {
+                "completed": 16797,
+                "mean_wait_ms": 68.27384469929154,
+                "mean_service_ms": 0.4999463702446866,
+                "queued": 2,
+                "active": 1
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 56.060405,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 74.00613,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 422912,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16797,
+            "applied_index": 16797,
+            "apply_lag": 3
+          },
+          {
+            "shard_id": 3,
+            "replica_id": "S3/N1",
+            "queued": 0,
+            "busy_s": 7.951304834,
+            "operations": {
+              "fsync": {
+                "completed": 15978,
+                "mean_wait_ms": 69.30926986112154,
+                "mean_service_ms": 0.49981837695581427,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 16358400,
+            "frozen_bytes": 0,
+            "l0_files": 3,
+            "compacting": false,
+            "durable_index": 15978,
+            "applied_index": 15975,
+            "apply_lag": 3
+          }
+        ],
+        "memtable_threshold_bytes": 16777216
+      },
+      "network": [
+        {
+          "peer": 2,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.009003042066666666,
+          "busy_channel_s": 0.270091262,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.00014190713333333334
+        },
+        {
+          "peer": 3,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.0089961084,
+          "busy_channel_s": 0.269883252,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.00013897093333333334
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "cpu": {
+        "queued": 0,
+        "active": 0,
+        "capacity": 2,
+        "utilization": 0.49670063746666665,
+        "busy_channel_s": 29.802038248,
+        "capacity_channel_s": 60.0,
+        "mean_queue": 0.13945246966666666
+      },
+      "disk": {
+        "queued": 5,
+        "active": 1,
+        "capacity": 1,
+        "utilization": 0.9999674173666667,
+        "busy_channel_s": 29.999022521,
+        "capacity_channel_s": 30.0,
+        "mean_queue": 122.69636368256667,
+        "current": {
+          "shard_id": 1,
+          "replica_id": "S1/N2",
+          "kind": "fsync",
+          "start_s": 30.103962846,
+          "finish_s": 30.104557074
+        },
+        "replicas": [
+          {
+            "shard_id": 1,
+            "replica_id": "S1/N2",
+            "queued": 1,
+            "busy_s": 9.086447083,
+            "operations": {
+              "fsync": {
+                "completed": 16880,
+                "mean_wait_ms": 67.2075990688981,
+                "mean_service_ms": 0.49743424063981045,
+                "queued": 1,
+                "active": 1
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 61.590618,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 71.164925,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 507904,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16880,
+            "applied_index": 16880,
+            "apply_lag": 2
+          },
+          {
+            "shard_id": 2,
+            "replica_id": "S2/N2",
+            "queued": 0,
+            "busy_s": 12.987304524,
+            "operations": {
+              "fsync": {
+                "completed": 16800,
+                "mean_wait_ms": 59.28660998309524,
+                "mean_service_ms": 0.4983295501190476,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 7869,
+                "mean_wait_ms": 59.09430012860592,
+                "mean_service_ms": 0.5004184355064176,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 45.510524,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 86.290367,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 425984,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16800,
+            "applied_index": 16800,
+            "apply_lag": 0
+          },
+          {
+            "shard_id": 3,
+            "replica_id": "S3/N2",
+            "queued": 4,
+            "busy_s": 7.925270914,
+            "operations": {
+              "fsync": {
+                "completed": 15974,
+                "mean_wait_ms": 68.40180305721799,
+                "mean_service_ms": 0.4980947961687742,
+                "queued": 4,
+                "active": 0
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 16357376,
+            "frozen_bytes": 0,
+            "l0_files": 3,
+            "compacting": false,
+            "durable_index": 15974,
+            "applied_index": 15974,
+            "apply_lag": 4
+          }
+        ],
+        "memtable_threshold_bytes": 16777216
+      },
+      "network": [
+        {
+          "peer": 1,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.008976104133333333,
+          "busy_channel_s": 0.269283124,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.00014423036666666667
+        },
+        {
+          "peer": 3,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.008953351133333334,
+          "busy_channel_s": 0.268600534,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.0001411918
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "cpu": {
+        "queued": 0,
+        "active": 0,
+        "capacity": 2,
+        "utilization": 0.4985103905666667,
+        "busy_channel_s": 29.910623434,
+        "capacity_channel_s": 60.0,
+        "mean_queue": 0.1457397945
+      },
+      "disk": {
+        "queued": 0,
+        "active": 0,
+        "capacity": 1,
+        "utilization": 0.9999445192666667,
+        "busy_channel_s": 29.998335578,
+        "capacity_channel_s": 30.0,
+        "mean_queue": 125.02106167423334,
+        "current": null,
+        "replicas": [
+          {
+            "shard_id": 1,
+            "replica_id": "S1/N3",
+            "queued": 0,
+            "busy_s": 9.165552371,
+            "operations": {
+              "fsync": {
+                "completed": 16882,
+                "mean_wait_ms": 69.15940377058405,
+                "mean_service_ms": 0.5021364438455159,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 58.163672,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 70.016667,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 509952,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16882,
+            "applied_index": 16882,
+            "apply_lag": 0
+          },
+          {
+            "shard_id": 2,
+            "replica_id": "S2/N3",
+            "queued": 0,
+            "busy_s": 9.105527097,
+            "operations": {
+              "fsync": {
+                "completed": 16800,
+                "mean_wait_ms": 69.33149460666667,
+                "mean_service_ms": 0.5011046819642857,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 1,
+                "mean_wait_ms": 57.413101,
+                "mean_service_ms": 80.0,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 1,
+                "mean_wait_ms": 78.191897,
+                "mean_service_ms": 640.0,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 425984,
+            "frozen_bytes": 0,
+            "l0_files": 0,
+            "compacting": false,
+            "durable_index": 16800,
+            "applied_index": 16800,
+            "apply_lag": 0
+          },
+          {
+            "shard_id": 3,
+            "replica_id": "S3/N3",
+            "queued": 0,
+            "busy_s": 11.72725611,
+            "operations": {
+              "fsync": {
+                "completed": 15978,
+                "mean_wait_ms": 61.01594236619101,
+                "mean_service_ms": 0.5029142516585305,
+                "queued": 0,
+                "active": 0
+              },
+              "read": {
+                "completed": 7459,
+                "mean_wait_ms": 60.34563479072261,
+                "mean_service_ms": 0.4995255504759351,
+                "queued": 0,
+                "active": 0
+              },
+              "flush": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              },
+              "compaction": {
+                "completed": 0,
+                "mean_wait_ms": null,
+                "mean_service_ms": null,
+                "queued": 0,
+                "active": 0
+              }
+            },
+            "memtable_bytes": 16361472,
+            "frozen_bytes": 0,
+            "l0_files": 3,
+            "compacting": false,
+            "durable_index": 15978,
+            "applied_index": 15978,
+            "apply_lag": 0
+          }
+        ],
+        "memtable_threshold_bytes": 16777216
+      },
+      "network": [
+        {
+          "peer": 1,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.008700748,
+          "busy_channel_s": 0.26102244,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.000139198
+        },
+        {
+          "peer": 2,
+          "queued": 0,
+          "active": 0,
+          "capacity": 1,
+          "utilization": 0.008684969333333334,
+          "busy_channel_s": 0.26054908,
+          "capacity_channel_s": 30.0,
+          "mean_queue": 0.00013851076666666668
+        }
+      ]
+    }
+  ]
+}

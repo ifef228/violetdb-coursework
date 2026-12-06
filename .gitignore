@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+state.json
+.state.json.*
+state.json.invalid-*
+runs/*
+!runs/demo/

@@ -1,0 +1,32 @@
+{
+  "run_id": "c1393bebd55f4a43900529e4fcfbb67d",
+  "created_at": "2026-12-06T09:08:25.794389+00:00",
+  "config": {
+    "rate": 10000.0,
+    "read_fraction": 0.7,
+    "shard_weights": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "gateway_channels": 2,
+    "net_latency_ms": 1.0,
+    "net_bandwidth_mib_s": 100.0,
+    "fsync_mean_ms": 0.5,
+    "disk_read_mean_ms": 0.5,
+    "disk_bandwidth_mib_s": 200.0,
+    "duration_s": 15.0,
+    "warmup_s": 0,
+    "seed": 42,
+    "trace": false,
+    "memtable_mib": 16.0,
+    "mode": "load",
+    "demo_requests": "both",
+    "disk_queue_limit": 128
+  },
+  "patches": [],
+  "state": "finished",
+  "time_s": 15.06716889,
+  "event_count": 1865667,
+  "speed": "max"
+}

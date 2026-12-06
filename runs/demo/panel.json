@@ -1,0 +1,1719 @@
+{
+  "pause_latency_ms": 5.68695900000057,
+  "paused": {
+    "run_id": "9e0886af8c02451ba94e0b304d3fe8e8",
+    "state": "paused",
+    "speed": 1,
+    "config": {
+      "rate": 10000,
+      "read_fraction": 0.7,
+      "shard_weights": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "gateway_channels": 2,
+      "net_latency_ms": 1,
+      "net_bandwidth_mib_s": 100,
+      "fsync_mean_ms": 0.5,
+      "disk_read_mean_ms": 1,
+      "disk_bandwidth_mib_s": 200,
+      "duration_s": 30,
+      "warmup_s": 0,
+      "seed": 42,
+      "trace": false,
+      "memtable_mib": 16
+    },
+    "snapshot": {
+      "time_s": 6.033610381,
+      "finished": false,
+      "event_count": 716808,
+      "config": {
+        "rate": 10000,
+        "read_fraction": 0.7,
+        "shard_weights": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "gateway_channels": 2,
+        "net_latency_ms": 1,
+        "net_bandwidth_mib_s": 100,
+        "fsync_mean_ms": 0.5,
+        "disk_read_mean_ms": 1,
+        "disk_bandwidth_mib_s": 200,
+        "duration_s": 30,
+        "warmup_s": 0,
+        "seed": 42,
+        "trace": false,
+        "memtable_mib": 16
+      },
+      "gateway": {
+        "queued": 1,
+        "active": 2,
+        "capacity": 2,
+        "utilization": 0.7469307176664379,
+        "mean_queue": 1.0059519595619046
+      },
+      "shards": [
+        {
+          "id": 1,
+          "leader": 1,
+          "arrived": 48121,
+          "admitted": 48118,
+          "successful": 31174,
+          "timeouts": 9893,
+          "unknown": 6714,
+          "commit_index": 5481,
+          "observed_arrived": 48121,
+          "observed_admitted": 48118,
+          "observed_replies": 31174,
+          "observed_timeouts": 9893,
+          "observed_unknown": 6714,
+          "timeout_fraction": 0.20558591882961702,
+          "in_rate": 7975.490123050423,
+          "admission_rate": 7974.992908313216,
+          "success_rate": 5166.724072566528,
+          "p95_read_ms": 22.668194,
+          "p95_write_ms": 1901.5522978000001
+        },
+        {
+          "id": 2,
+          "leader": 2,
+          "arrived": 6021,
+          "admitted": 6021,
+          "successful": 6018,
+          "timeouts": 0,
+          "unknown": 0,
+          "commit_index": 1833,
+          "observed_arrived": 6021,
+          "observed_admitted": 6021,
+          "observed_replies": 6018,
+          "observed_timeouts": 0,
+          "observed_unknown": 0,
+          "timeout_fraction": 0,
+          "in_rate": 997.9099775750004,
+          "admission_rate": 997.9099775750004,
+          "success_rate": 997.4127628377933,
+          "p95_read_ms": 7.1044073999999995,
+          "p95_write_ms": 20.56544079999999
+        },
+        {
+          "id": 3,
+          "leader": 3,
+          "arrived": 6011,
+          "admitted": 6011,
+          "successful": 6007,
+          "timeouts": 0,
+          "unknown": 0,
+          "commit_index": 1809,
+          "observed_arrived": 6011,
+          "observed_admitted": 6011,
+          "observed_replies": 6007,
+          "observed_timeouts": 0,
+          "observed_unknown": 0,
+          "timeout_fraction": 0,
+          "in_rate": 996.2525951176428,
+          "admission_rate": 996.2525951176428,
+          "success_rate": 995.5896421346998,
+          "p95_read_ms": 9.22353014999998,
+          "p95_write_ms": 20.75465819999999
+        }
+      ],
+      "nodes": [
+        {
+          "id": 1,
+          "cpu": {
+            "queued": 1,
+            "active": 2,
+            "capacity": 2,
+            "utilization": 0.9103456900857516,
+            "mean_queue": 3.457249542112918
+          },
+          "disk": {
+            "queued": 15355,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.9998420811189598,
+            "mean_queue": 7676.77439002918,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N1",
+              "kind": "fsync",
+              "start_s": 6.033441216,
+              "finish_s": 6.03368445
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N1",
+                "queued": 13123,
+                "busy_s": 5.334244824,
+                "operations": {
+                  "fsync": {
+                    "completed": 5487,
+                    "mean_wait_ms": 1876.2251917433935,
+                    "mean_service_ms": 0.4998703198469109
+                  },
+                  "read": {
+                    "completed": 2614,
+                    "mean_wait_ms": 1861.118271068095,
+                    "mean_service_ms": 0.9913110994644223
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5612544,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5487,
+                "applied_index": 5481,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N1",
+                "queued": 1133,
+                "busy_s": 0.346812687,
+                "operations": {
+                  "fsync": {
+                    "completed": 700,
+                    "mean_wait_ms": 1746.3632595899999,
+                    "mean_service_ms": 0.49544669571428573
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 716800,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 700,
+                "applied_index": 700,
+                "apply_lag": 1133
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N1",
+                "queued": 1099,
+                "busy_s": 0.351600049,
+                "operations": {
+                  "fsync": {
+                    "completed": 712,
+                    "mean_wait_ms": 1991.934918900281,
+                    "mean_service_ms": 0.4938202935393258
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 728064,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 712,
+                "applied_index": 711,
+                "apply_lag": 1098
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.013335332731024748,
+              "mean_queue": 0.0003431658442050138
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.013337658038612421,
+              "mean_queue": 0.00034639044751404874
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "cpu": {
+            "queued": 0,
+            "active": 0,
+            "capacity": 2,
+            "utilization": 0.2506547624060116,
+            "mean_queue": 0.009833832689436299
+          },
+          "disk": {
+            "queued": 4,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.8848920485175756,
+            "mean_queue": 3.891871191243232,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N2",
+              "kind": "fsync",
+              "start_s": 6.033434175,
+              "finish_s": 6.033691048
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N2",
+                "queued": 2,
+                "busy_s": 2.705090286,
+                "operations": {
+                  "fsync": {
+                    "completed": 5482,
+                    "mean_wait_ms": 2.3471769512951477,
+                    "mean_service_ms": 0.4934173805180591
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5612544,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5482,
+                "applied_index": 5481,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N2",
+                "queued": 1,
+                "busy_s": 1.729177122,
+                "operations": {
+                  "fsync": {
+                    "completed": 1833,
+                    "mean_wait_ms": 2.396730139116203,
+                    "mean_service_ms": 0.5030596110201855
+                  },
+                  "read": {
+                    "completed": 815,
+                    "mean_wait_ms": 2.44625796196319,
+                    "mean_service_ms": 0.9902685337423314
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1876992,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1833,
+                "applied_index": 1833,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N2",
+                "queued": 1,
+                "busy_s": 0.904826442,
+                "operations": {
+                  "fsync": {
+                    "completed": 1810,
+                    "mean_wait_ms": 2.335051962430939,
+                    "mean_service_ms": 0.49990411160220993
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1852416,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1810,
+                "applied_index": 1809,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 1,
+              "capacity": 1,
+              "utilization": 0.0075349094703170225,
+              "mean_queue": 0.00010241214811381106
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.004182928032521893,
+              "mean_queue": 0.000013387341061060137
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "cpu": {
+            "queued": 0,
+            "active": 0,
+            "capacity": 2,
+            "utilization": 0.25039027946806364,
+            "mean_queue": 0.009883043855098406
+          },
+          "disk": {
+            "queued": 2,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.8968562912249471,
+            "mean_queue": 6.304531503854823,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N3",
+              "kind": "fsync",
+              "start_s": 6.03347893,
+              "finish_s": 6.034158637
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N3",
+                "queued": 2,
+                "busy_s": 2.739322893,
+                "operations": {
+                  "fsync": {
+                    "completed": 5482,
+                    "mean_wait_ms": 3.77795780445093,
+                    "mean_service_ms": 0.4996700915724188
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5612544,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5482,
+                "applied_index": 5481,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N3",
+                "queued": 0,
+                "busy_s": 0.924870999,
+                "operations": {
+                  "fsync": {
+                    "completed": 1833,
+                    "mean_wait_ms": 3.7419024588106926,
+                    "mean_service_ms": 0.504566829787234
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1876992,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1833,
+                "applied_index": 1833,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N3",
+                "queued": 0,
+                "busy_s": 1.747087537,
+                "operations": {
+                  "fsync": {
+                    "completed": 1811,
+                    "mean_wait_ms": 3.8388601927112096,
+                    "mean_service_ms": 0.4951815378244064
+                  },
+                  "read": {
+                    "completed": 858,
+                    "mean_wait_ms": 4.098339076923077,
+                    "mean_service_ms": 0.9910416923076922
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1852416,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1811,
+                "applied_index": 1809,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 1,
+              "capacity": 1,
+              "utilization": 0.007498188173115317,
+              "mean_queue": 0.00009748806483300169
+            },
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.004147419939278973,
+              "mean_queue": 0.000022291794051459487
+            }
+          ]
+        }
+      ]
+    },
+    "journal": "runs/9e0886af8c02451ba94e0b304d3fe8e8.json"
+  },
+  "continued": {
+    "run_id": "9e0886af8c02451ba94e0b304d3fe8e8",
+    "state": "running",
+    "speed": 10,
+    "config": {
+      "rate": 10000,
+      "read_fraction": 0.7,
+      "shard_weights": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "gateway_channels": 2,
+      "net_latency_ms": 1,
+      "net_bandwidth_mib_s": 100,
+      "fsync_mean_ms": 0.5,
+      "disk_read_mean_ms": 1,
+      "disk_bandwidth_mib_s": 25,
+      "duration_s": 30,
+      "warmup_s": 0,
+      "seed": 42,
+      "trace": false,
+      "memtable_mib": 16
+    },
+    "snapshot": {
+      "time_s": 6.09723279,
+      "finished": false,
+      "event_count": 724119,
+      "config": {
+        "rate": 10000,
+        "read_fraction": 0.7,
+        "shard_weights": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "gateway_channels": 2,
+        "net_latency_ms": 1,
+        "net_bandwidth_mib_s": 100,
+        "fsync_mean_ms": 0.5,
+        "disk_read_mean_ms": 1,
+        "disk_bandwidth_mib_s": 25,
+        "duration_s": 30,
+        "warmup_s": 0,
+        "seed": 42,
+        "trace": false,
+        "memtable_mib": 16
+      },
+      "gateway": {
+        "queued": 1,
+        "active": 2,
+        "capacity": 2,
+        "utilization": 0.7467030967666235,
+        "mean_queue": 1.0037997199381985
+      },
+      "shards": [
+        {
+          "id": 1,
+          "leader": 1,
+          "arrived": 48605,
+          "admitted": 48602,
+          "successful": 31439,
+          "timeouts": 10112,
+          "unknown": 6872,
+          "commit_index": 5533,
+          "observed_arrived": 48605,
+          "observed_admitted": 48602,
+          "observed_replies": 31439,
+          "observed_timeouts": 10112,
+          "observed_unknown": 6872,
+          "timeout_fraction": 0.20804443987244112,
+          "in_rate": 7971.649053602889,
+          "admission_rate": 7971.157027120823,
+          "success_rate": 5156.273523222328,
+          "p95_read_ms": 22.07202325,
+          "p95_write_ms": 1901.5522978000001
+        },
+        {
+          "id": 2,
+          "leader": 2,
+          "arrived": 6076,
+          "admitted": 6076,
+          "successful": 6073,
+          "timeouts": 0,
+          "unknown": 0,
+          "commit_index": 1850,
+          "observed_arrived": 6076,
+          "observed_admitted": 6076,
+          "observed_replies": 6073,
+          "observed_timeouts": 0,
+          "observed_unknown": 0,
+          "timeout_fraction": 0,
+          "in_rate": 996.5176350106194,
+          "admission_rate": 996.5176350106194,
+          "success_rate": 996.0256085285536,
+          "p95_read_ms": 7.102604499999998,
+          "p95_write_ms": 20.511654599999996
+        },
+        {
+          "id": 3,
+          "leader": 3,
+          "arrived": 6083,
+          "admitted": 6083,
+          "successful": 6079,
+          "timeouts": 0,
+          "unknown": 0,
+          "commit_index": 1830,
+          "observed_arrived": 6083,
+          "observed_admitted": 6083,
+          "observed_replies": 6079,
+          "observed_timeouts": 0,
+          "observed_unknown": 0,
+          "timeout_fraction": 0,
+          "in_rate": 997.6656968021063,
+          "admission_rate": 997.6656968021063,
+          "success_rate": 997.0096614926852,
+          "p95_read_ms": 9.1392444,
+          "p95_write_ms": 20.69511585
+        }
+      ],
+      "nodes": [
+        {
+          "id": 1,
+          "cpu": {
+            "queued": 2,
+            "active": 2,
+            "capacity": 2,
+            "utilization": 0.910060894525892,
+            "mean_queue": 3.4551151672527824
+          },
+          "disk": {
+            "queued": 15521,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.9998437289451105,
+            "mean_queue": 7757.834006011274,
+            "current": {
+              "shard_id": 3,
+              "replica_id": "S3/N1",
+              "kind": "fsync",
+              "start_s": 6.096748219,
+              "finish_s": 6.097458684
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N1",
+                "queued": 13269,
+                "busy_s": 5.383916547,
+                "operations": {
+                  "fsync": {
+                    "completed": 5538,
+                    "mean_wait_ms": 1893.4005303465149,
+                    "mean_service_ms": 0.5000788345973276
+                  },
+                  "read": {
+                    "completed": 2638,
+                    "mean_wait_ms": 1878.2234585462472,
+                    "mean_service_ms": 0.9910841398786959
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5665792,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5538,
+                "applied_index": 5533,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N1",
+                "queued": 1143,
+                "busy_s": 0.352914759,
+                "operations": {
+                  "fsync": {
+                    "completed": 709,
+                    "mean_wait_ms": 1771.588780990127,
+                    "mean_service_ms": 0.4977641170662906
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 726016,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 709,
+                "applied_index": 709,
+                "apply_lag": 1141
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N1",
+                "queued": 1109,
+                "busy_s": 0.359448663,
+                "operations": {
+                  "fsync": {
+                    "completed": 721,
+                    "mean_wait_ms": 2013.7223100041608,
+                    "mean_service_ms": 0.4978697531206657
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 738304,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 721,
+                "applied_index": 721,
+                "apply_lag": 1109
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.01331998970634677,
+              "mean_queue": 0.0003421844091998331
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.013323891476349553,
+              "mean_queue": 0.00034673893433548894
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "cpu": {
+            "queued": 0,
+            "active": 1,
+            "capacity": 2,
+            "utilization": 0.25042254914462597,
+            "mean_queue": 0.009870123066106518
+          },
+          "disk": {
+            "queued": 3,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.884015180434008,
+            "mean_queue": 3.8685920432111303,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N2",
+              "kind": "fsync",
+              "start_s": 6.097123047,
+              "finish_s": 6.097505915
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N2",
+                "queued": 1,
+                "busy_s": 2.729936659,
+                "operations": {
+                  "fsync": {
+                    "completed": 5534,
+                    "mean_wait_ms": 2.3348362419588002,
+                    "mean_service_ms": 0.49328278207444887
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5663744,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5534,
+                "applied_index": 5531,
+                "apply_lag": 2
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N2",
+                "queued": 1,
+                "busy_s": 1.744349328,
+                "operations": {
+                  "fsync": {
+                    "completed": 1852,
+                    "mean_wait_ms": 2.387771426025918,
+                    "mean_service_ms": 0.5033206214902808
+                  },
+                  "read": {
+                    "completed": 819,
+                    "mean_wait_ms": 2.4389949755799756,
+                    "mean_service_ms": 0.9916966263736264
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1894400,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1852,
+                "applied_index": 1850,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N2",
+                "queued": 1,
+                "busy_s": 0.915760358,
+                "operations": {
+                  "fsync": {
+                    "completed": 1830,
+                    "mean_wait_ms": 2.3191567464480873,
+                    "mean_service_ms": 0.5004154961748634
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1873920,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1830,
+                "applied_index": 1830,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.007529837482226097,
+              "mean_queue": 0.00010222079777275487
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.004182218865223941,
+              "mean_queue": 0.000014803436757086652
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "cpu": {
+            "queued": 0,
+            "active": 1,
+            "capacity": 2,
+            "utilization": 0.25041876833113336,
+            "mean_queue": 0.009906405262902878
+          },
+          "disk": {
+            "queued": 4,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.8962514982144876,
+            "mean_queue": 6.257860955149787,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N3",
+              "kind": "fsync",
+              "start_s": 6.096826048,
+              "finish_s": 6.097333056
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N3",
+                "queued": 3,
+                "busy_s": 2.762940185,
+                "operations": {
+                  "fsync": {
+                    "completed": 5532,
+                    "mean_wait_ms": 3.752859154374548,
+                    "mean_service_ms": 0.49937336279826466
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 5663744,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 5532,
+                "applied_index": 5531,
+                "apply_lag": 2
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N3",
+                "queued": 1,
+                "busy_s": 0.931986508,
+                "operations": {
+                  "fsync": {
+                    "completed": 1851,
+                    "mean_wait_ms": 3.7159473354943273,
+                    "mean_service_ms": 0.5035043263101027
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1894400,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1851,
+                "applied_index": 1850,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N3",
+                "queued": 0,
+                "busy_s": 1.76972733,
+                "operations": {
+                  "fsync": {
+                    "completed": 1831,
+                    "mean_wait_ms": 3.811234256144184,
+                    "mean_service_ms": 0.4944212550518842
+                  },
+                  "read": {
+                    "completed": 870,
+                    "mean_wait_ms": 4.0568404298850576,
+                    "mean_service_ms": 0.993611508045977
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 1873920,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 1831,
+                "applied_index": 1830,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.007496901885551921,
+              "mean_queue": 0.00009647081229450647
+            },
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.004148883087011018,
+              "mean_queue": 0.00002205918727928379
+            }
+          ]
+        }
+      ]
+    },
+    "journal": "runs/9e0886af8c02451ba94e0b304d3fe8e8.json"
+  },
+  "finished": {
+    "run_id": "9e0886af8c02451ba94e0b304d3fe8e8",
+    "state": "finished",
+    "speed": 10,
+    "config": {
+      "rate": 10000,
+      "read_fraction": 0.7,
+      "shard_weights": [
+        0.8,
+        0.1,
+        0.1
+      ],
+      "gateway_channels": 2,
+      "net_latency_ms": 1,
+      "net_bandwidth_mib_s": 100,
+      "fsync_mean_ms": 0.5,
+      "disk_read_mean_ms": 1,
+      "disk_bandwidth_mib_s": 25,
+      "duration_s": 30,
+      "warmup_s": 0,
+      "seed": 42,
+      "trace": false,
+      "memtable_mib": 16
+    },
+    "snapshot": {
+      "time_s": 31.999902143,
+      "finished": true,
+      "event_count": 3617085,
+      "config": {
+        "rate": 10000,
+        "read_fraction": 0.7,
+        "shard_weights": [
+          0.8,
+          0.1,
+          0.1
+        ],
+        "gateway_channels": 2,
+        "net_latency_ms": 1,
+        "net_bandwidth_mib_s": 100,
+        "fsync_mean_ms": 0.5,
+        "disk_read_mean_ms": 1,
+        "disk_bandwidth_mib_s": 25,
+        "duration_s": 30,
+        "warmup_s": 0,
+        "seed": 42,
+        "trace": false,
+        "memtable_mib": 16
+      },
+      "gateway": {
+        "queued": 0,
+        "active": 0,
+        "capacity": 2,
+        "utilization": 0.7495504132166667,
+        "mean_queue": 1.0734554292333334
+      },
+      "shards": [
+        {
+          "id": 1,
+          "leader": 1,
+          "arrived": 239737,
+          "admitted": 239737,
+          "successful": 138253,
+          "timeouts": 101484,
+          "unknown": 69229,
+          "commit_index": 25618,
+          "observed_arrived": 239737,
+          "observed_admitted": 239736,
+          "observed_replies": 138242,
+          "observed_timeouts": 101484,
+          "observed_unknown": 69229,
+          "timeout_fraction": 0.4233138814617685,
+          "in_rate": 7991.233333333334,
+          "admission_rate": 7991.2,
+          "success_rate": 4608.066666666667,
+          "p95_read_ms": 10.421720449999995,
+          "p95_write_ms": 1901.5522978000001
+        },
+        {
+          "id": 2,
+          "leader": 2,
+          "arrived": 30097,
+          "admitted": 30097,
+          "successful": 24746,
+          "timeouts": 5351,
+          "unknown": 3617,
+          "commit_index": 6936,
+          "observed_arrived": 30097,
+          "observed_admitted": 30096,
+          "observed_replies": 24745,
+          "observed_timeouts": 5351,
+          "observed_unknown": 3617,
+          "timeout_fraction": 0.17779180649234144,
+          "in_rate": 1003.2333333333333,
+          "admission_rate": 1003.2,
+          "success_rate": 824.8333333333334,
+          "p95_read_ms": 6.452316699999999,
+          "p95_write_ms": 21.858040599999995
+        },
+        {
+          "id": 3,
+          "leader": 3,
+          "arrived": 30069,
+          "admitted": 30069,
+          "successful": 24685,
+          "timeouts": 5384,
+          "unknown": 3745,
+          "commit_index": 6999,
+          "observed_arrived": 30069,
+          "observed_admitted": 30069,
+          "observed_replies": 24684,
+          "observed_timeouts": 5384,
+          "observed_unknown": 3745,
+          "timeout_fraction": 0.17905484053343976,
+          "in_rate": 1002.3,
+          "admission_rate": 1002.3,
+          "success_rate": 822.8,
+          "p95_read_ms": 7.150347249999997,
+          "p95_write_ms": 22.644468200000002
+        }
+      ],
+      "nodes": [
+        {
+          "id": 1,
+          "cpu": {
+            "queued": 0,
+            "active": 0,
+            "capacity": 2,
+            "utilization": 0.8996323391833333,
+            "mean_queue": 3.287100656533333
+          },
+          "disk": {
+            "queued": 72046,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.9999682393,
+            "mean_queue": 37275.838795606236,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N1",
+              "kind": "fsync",
+              "start_s": 31.999258297,
+              "finish_s": 31.999964675
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N1",
+                "queued": 62638,
+                "busy_s": 26.590494848,
+                "operations": {
+                  "fsync": {
+                    "completed": 29379,
+                    "mean_wait_ms": 9886.1510882915,
+                    "mean_service_ms": 0.4986347290581708
+                  },
+                  "read": {
+                    "completed": 13763,
+                    "mean_wait_ms": 9852.694102134856,
+                    "mean_service_ms": 0.9951987355227785
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 9455616,
+                "frozen_bytes": 16777216,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 29379,
+                "applied_index": 25618,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N1",
+                "queued": 4563,
+                "busy_s": 1.731665347,
+                "operations": {
+                  "fsync": {
+                    "completed": 3704,
+                    "mean_wait_ms": 9834.991060782128,
+                    "mean_service_ms": 0.5018298423326134
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 3792896,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 3704,
+                "applied_index": 3704,
+                "apply_lag": 3232
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N1",
+                "queued": 4845,
+                "busy_s": 1.676886984,
+                "operations": {
+                  "fsync": {
+                    "completed": 3603,
+                    "mean_wait_ms": 9825.167674809327,
+                    "mean_service_ms": 0.4977013150152651
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 3689472,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 3603,
+                "applied_index": 3603,
+                "apply_lag": 3396
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.0133662836,
+              "mean_queue": 0.00031476986666666666
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.0133611596,
+              "mean_queue": 0.0003119046333333333
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "cpu": {
+            "queued": 0,
+            "active": 0,
+            "capacity": 2,
+            "utilization": 0.2200275147,
+            "mean_queue": 0.007561829266666667
+          },
+          "disk": {
+            "queued": 6301,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.9363392758333333,
+            "mean_queue": 2298.2436391349665,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N2",
+              "kind": "fsync",
+              "start_s": 31.999755905,
+              "finish_s": 32.000283122
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N2",
+                "queued": 3846,
+                "busy_s": 17.614411719,
+                "operations": {
+                  "fsync": {
+                    "completed": 25532,
+                    "mean_wait_ms": 1609.8564437995458,
+                    "mean_service_ms": 0.5014229637317876
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 1,
+                    "mean_wait_ms": 3.640546,
+                    "mean_service_ms": 640
+                  },
+                  "compaction": {
+                    "completed": 1,
+                    "mean_wait_ms": 471.454548,
+                    "mean_service_ms": 5120
+                  }
+                },
+                "memtable_bytes": 9367552,
+                "frozen_bytes": 0,
+                "l0_files": 0,
+                "compacting": false,
+                "durable_index": 25532,
+                "applied_index": 25532,
+                "apply_lag": 86
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N2",
+                "queued": 1006,
+                "busy_s": 7.39568681,
+                "operations": {
+                  "fsync": {
+                    "completed": 8267,
+                    "mean_wait_ms": 1601.7477624779244,
+                    "mean_service_ms": 0.5001281579775009
+                  },
+                  "read": {
+                    "completed": 3893,
+                    "mean_wait_ms": 1730.3958136843053,
+                    "mean_service_ms": 0.9947647012586693
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 7102464,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 8267,
+                "applied_index": 6936,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N2",
+                "queued": 1449,
+                "busy_s": 3.080079746,
+                "operations": {
+                  "fsync": {
+                    "completed": 6999,
+                    "mean_wait_ms": 1060.218127872696,
+                    "mean_service_ms": 0.5029896565223604
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 7166976,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 6999,
+                "applied_index": 6999,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.0069269578666666665,
+              "mean_queue": 0.00008660723333333333
+            },
+            {
+              "peer": 3,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.0035898105333333334,
+              "mean_queue": 0.000016199
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "cpu": {
+            "queued": 0,
+            "active": 0,
+            "capacity": 2,
+            "utilization": 0.22002882201666665,
+            "mean_queue": 0.007644520233333334
+          },
+          "disk": {
+            "queued": 6018,
+            "active": 1,
+            "capacity": 1,
+            "utilization": 0.9407657141,
+            "mean_queue": 2275.963820902133,
+            "current": {
+              "shard_id": 1,
+              "replica_id": "S1/N3",
+              "kind": "fsync",
+              "start_s": 31.999766757,
+              "finish_s": 32.000445719
+            },
+            "replicas": [
+              {
+                "shard_id": 1,
+                "replica_id": "S1/N3",
+                "queued": 3759,
+                "busy_s": 17.602197709,
+                "operations": {
+                  "fsync": {
+                    "completed": 25619,
+                    "mean_wait_ms": 1600.799587246809,
+                    "mean_service_ms": 0.4995180765057184
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 1,
+                    "mean_wait_ms": 1.964636,
+                    "mean_service_ms": 640
+                  },
+                  "compaction": {
+                    "completed": 1,
+                    "mean_wait_ms": 464.904888,
+                    "mean_service_ms": 5120
+                  }
+                },
+                "memtable_bytes": 9455616,
+                "frozen_bytes": 0,
+                "l0_files": 0,
+                "compacting": false,
+                "durable_index": 25619,
+                "applied_index": 25618,
+                "apply_lag": 0
+              },
+              {
+                "shard_id": 2,
+                "replica_id": "S2/N3",
+                "queued": 1330,
+                "busy_s": 3.080103971,
+                "operations": {
+                  "fsync": {
+                    "completed": 6937,
+                    "mean_wait_ms": 1016.1151724039211,
+                    "mean_service_ms": 0.5037448993801356
+                  },
+                  "read": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 7100416,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 6937,
+                "applied_index": 6934,
+                "apply_lag": 2
+              },
+              {
+                "shard_id": 3,
+                "replica_id": "S3/N3",
+                "queued": 929,
+                "busy_s": 7.540669743,
+                "operations": {
+                  "fsync": {
+                    "completed": 8449,
+                    "mean_wait_ms": 1633.807635175642,
+                    "mean_service_ms": 0.4970532698544206
+                  },
+                  "read": {
+                    "completed": 3950,
+                    "mean_wait_ms": 1605.4342448605064,
+                    "mean_service_ms": 1.005443831392405
+                  },
+                  "flush": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  },
+                  "compaction": {
+                    "completed": 0,
+                    "mean_wait_ms": null,
+                    "mean_service_ms": null
+                  }
+                },
+                "memtable_bytes": 7166976,
+                "frozen_bytes": 0,
+                "l0_files": 3,
+                "compacting": false,
+                "durable_index": 8449,
+                "applied_index": 6999,
+                "apply_lag": 0
+              }
+            ]
+          },
+          "network": [
+            {
+              "peer": 1,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.006974995466666667,
+              "mean_queue": 0.00008616613333333334
+            },
+            {
+              "peer": 2,
+              "queued": 0,
+              "active": 0,
+              "capacity": 1,
+              "utilization": 0.0036395968,
+              "mean_queue": 0.0000207305
+            }
+          ]
+        }
+      ]
+    },
+    "journal": "runs/9e0886af8c02451ba94e0b304d3fe8e8.json"
+  }
+}

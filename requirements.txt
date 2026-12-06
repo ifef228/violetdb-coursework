@@ -1,0 +1,5 @@
+simpy==4.1.1
+numpy==2.5.5
+fastapi==0.165.0
+pydantic==2.14.3
+uvicorn==0.54.0
